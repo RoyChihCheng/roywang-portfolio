@@ -4,2156 +4,725 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>王智城 Roy Wang | 應用語言學 & 語言教育工作者</title>
-    <meta name="description" content="王智城 Roy Wang - 英國愛丁堡大學應用語言學碩士，專長語料庫語言學、社會語言學、中英雙語教學。TOEIC 990 / IELTS 8.0 持有人。">
-    
-    <!-- Fonts -->
+    <meta name="description" content="王智城 Roy Wang - 英國愛丁堡大學應用語言學碩士，專長語料庫語言學、社會語言學、中英雙語教學與 AI 語言教學工具開發。TOEIC 990 / IELTS 8.0。">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --primary: #8c2f39;     /* Burgundy - Academic & Warmth */
-            --secondary: #c9a961;   /* Gold - Excellence */
-            --accent: #c4553f;      /* Terracotta - Language/Education */
-            --dark: #2b1a1f;
-            --light: #f8f9fa;
-            --text: #333333;
-            --text-light: #666666;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0; 
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text);
-            line-height: 1.6;
-            background-color: var(--light);
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Noto Serif TC', 'Playfair Display', serif;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            transition: var(--transition);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Noto Serif TC', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--secondary);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .lang-toggle {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: var(--transition);
-        }
-
-        .lang-toggle:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, #faf5f3 0%, #e8cfc8 100%);
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: var(--primary);
-            opacity: 0.05;
-            border-radius: 50%;
-        }
-
-        .hero-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-
-        .hero-content .subtitle {
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-        }
-
-        .hero-content .tagline {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .hero-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 1.75rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat {
-            flex: 0 1 86px;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--secondary);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: block;
-            line-height: 1.55;
-            word-break: keep-all;
-            overflow-wrap: normal;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 15px rgba(140, 47, 57, 0.3);
-        }
-
-        .btn-primary:hover {
-            background: var(--secondary);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .hero-image {
-            position: relative;
-            text-align: center;
-        }
-
-        .profile-img-container {
-            width: 350px;
-            height: 350px;
-            margin: 0 auto;
-            position: relative;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 5px solid white;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .profile-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .floating-badge {
-            position: absolute;
-            background: white;
-            padding: 1rem 1.5rem;
-            border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
-            color: var(--primary);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .badge-1 {
-            top: 20%;
-            left: -20px;
-            animation-delay: 0s;
-        }
-
-        .badge-2 {
-            bottom: 20%;
-            right: -20px;
-            animation-delay: 1.5s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Section Styles */
-        section {
-            padding: 5rem 2rem;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background: var(--secondary);
-        }
-
-        .section-header p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 1.5rem auto 0;
-        }
-
-        /* About Section */
-        .about {
-            background: white;
-        }
-
-        .about-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: stretch;
-        }
-
-        .about-content h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .about-content p {
-            margin-bottom: 1.5rem;
-            text-align: justify;
-            line-height: 1.8;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            margin-top: 2rem;
-        }
-
-        .highlight-box h4 {
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .about-content { display: flex; flex-direction: column; gap: 2rem; }
-        .about-content .highlight-box { margin-top: 0; }
-        .about-content .highlight-box:last-child { flex: 1; }
-        .about-content .highlight-box p { color: white; font-size: 0.95rem; text-align: left; margin-bottom: 1rem; }
-        .about-content .highlight-box p:last-child { margin-bottom: 0; }
-        .adv-list { list-style: none; }
-        .adv-list li { margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.7; }
-        .adv-list li:last-child { margin-bottom: 0; }
-        .adv-list strong { color: var(--secondary); }
-
-        .credentials-list {
-            list-style: none;
-        }
-
-        .credentials-list li {
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .credentials-list i {
-            color: var(--secondary);
-        }
-
-        /* Timeline (Education & Experience) */
-        .timeline-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 150px;
-            top: 10px;
-            bottom: -3rem;
-            width: 2px;
-            background: #e0e0e0;
-        }
-
-        .timeline-item:last-child::before {
-            display: none;
-        }
-
-        .timeline-date {
-            font-weight: 600;
-            color: var(--secondary);
-            text-align: right;
-            font-size: 0.9rem;
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--primary);
-            position: relative;
-            margin-left: 2rem;
-        }
-
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            left: -10px;
-            top: 20px;
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 0 0 3px var(--primary);
-        }
-
-        .timeline-content h3 {
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-            font-size: 1.3rem;
-        }
-
-        .timeline-content .institution {
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .timeline-content .institution.lang-en { display: none; }
-        body.english .timeline-content .institution.lang-en { display: block; }
-        body.english .timeline-content .institution.lang-zh { display: none; }
-
-        .timeline-content .details {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-top: 1rem;
-        }
-
-        .tag {
-            display: inline-block;
-            background: rgba(196, 85, 63, 0.1);
-            color: var(--accent);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-right: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Skills Section */
-        .skills {
-            background: linear-gradient(to bottom, #f8f9fa, white);
-        }
-
-        .skills-grid {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            transition: var(--transition);
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .skill-category h3 {
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-item {
-            margin-bottom: 1.2rem;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .skill-bar {
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            border-radius: 10px;
-            transition: width 1s ease;
-        }
-
-        /* AI Tools Section */
-        .ai-tools {
-            background: #f8eeeb;
-        }
-
-        .ai-tools-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            padding: 0 2rem;
-        }
-
-        .ai-tool-card {
-            background: white;
-            border: 1px solid rgba(140, 47, 57, 0.12);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 12px 35px rgba(140, 47, 57, 0.08);
-            transition: var(--transition);
-        }
-
-        .ai-tool-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 45px rgba(140, 47, 57, 0.14);
-        }
-
-        .tool-preview {
-            min-height: 230px;
-            background: linear-gradient(135deg, #8c2f39 0%, #c4553f 100%);
-            padding: 1.2rem;
-            display: flex;
-            align-items: stretch;
-        }
-
-        .tool-preview img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            object-position: top center;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(140, 47, 57, 0.22);
-        }
-
-        .ai-tool-body {
-            padding: 1.6rem;
-        }
-
-        .ai-tool-body h3 {
-            color: var(--primary);
-            font-size: 1.35rem;
-            margin-bottom: 0.55rem;
-        }
-
-        .ai-tool-body p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .tool-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .tool-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .tool-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: white;
-            background: var(--primary);
-            text-decoration: none;
-            border-radius: 999px;
-            padding: 0.7rem 1.1rem;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .tool-link.secondary {
-            color: var(--primary);
-            background: transparent;
-            border: 1px solid var(--primary);
-        }
-
-        .tool-link:hover {
-            transform: translateY(-2px);
-            background: var(--secondary);
-            color: white;
-            border-color: var(--secondary);
-        }
-
-        /* Documents/Portfolio Section */
-        .documents {
-            background: white;
-        }
-
-        .doc-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .doc-card {
-            background: #f8f9fa;
-            border-radius: 15px;
-            overflow: hidden;
-            transition: var(--transition);
-            border: 1px solid #e0e0e0;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .doc-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-            border-color: var(--secondary);
-        }
-
-        .doc-preview {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .doc-preview::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
-            opacity: 0.3;
-        }
-
-        .doc-info {
-            padding: 1.5rem;
-        }
-
-        .doc-info h3 {
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .doc-info p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .doc-tag {
-            display: inline-block;
-            background: var(--secondary);
-            color: white;
-            padding: 0.2rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-        }
-
-        /* View-only document viewer */
-        .doc-viewer {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.92);
-            z-index: 2000;
-            overflow-y: auto;
-            padding: 3rem 1rem;
-        }
-        .doc-viewer.active { display: block; }
-        .doc-pages {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-        }
-        .doc-page { position: relative; margin-bottom: 1rem; line-height: 0; }
-        .doc-page img {
-            width: 100%;
-            height: auto;
-            background: white;
-            border-radius: 4px;
-            pointer-events: none;
-            -webkit-user-drag: none;
-        }
-        .doc-page::after { content: ''; position: absolute; inset: 0; } /* blocks drag/long-press on the image */
-        .doc-viewer, .doc-viewer * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-        @media print { .doc-viewer { display: none !important; } }
-
-        /* Research Section */
-        .research-item {
-            max-width: 900px;
-            margin: 0 auto 2rem;
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--secondary);
-        }
-
-        .research-item h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        .research-meta {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .research-category {
-            max-width: 900px;
-            margin: 0 auto 1rem;
-            color: var(--primary);
-            font-size: 1.35rem;
-            font-weight: 700;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-        }
-
-        .contact h2 {
-            color: white;
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin: 3rem 0;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .contact-item i {
-            font-size: 1.5rem;
-            color: var(--secondary);
-        }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .contact-item a:hover {
-            color: var(--secondary);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background: var(--secondary);
-            transform: translateY(-3px);
-        }
-
-        /* Personal Gallery Section */
-        .gallery {
-            background: linear-gradient(to bottom, #f8f9fa, white);
-        }
-
-        .gallery-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: 250px;
-            gap: 1rem;
-            padding: 0 2rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-            z-index: 10;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(140, 47, 57, 0.9), transparent);
-            padding: 1.5rem 1rem 1rem;
-            color: white;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay h4 {
-            font-size: 1rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .gallery-overlay p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-        }
-
-        /* Different sizes for visual interest */
-        .gallery-item.tall {
-            grid-row: span 2;
-        }
-
-        .gallery-item.wide {
-            grid-column: span 2;
-        }
-
-        .gallery-item.large {
-            grid-column: span 2;
-            grid-row: span 2;
-        }
-
-        /* Lightbox Modal */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-            border-radius: 10px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 30px;
-            right: 40px;
-            color: white;
-            font-size: 2.5rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .lightbox-close:hover {
-            color: var(--secondary);
-            transform: rotate(90deg);
-        }
-
-        .lightbox-caption {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            text-align: center;
-            background: rgba(0,0,0,0.7);
-            padding: 1rem 2rem;
-            border-radius: 30px;
-            backdrop-filter: blur(10px);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-                grid-auto-rows: 200px;
-                gap: 0.5rem;
-                padding: 0 1rem;
-            }
-            
-            .gallery-item.large, .gallery-item.wide {
-                grid-column: span 2;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-            .gallery-item.large, .gallery-item.wide, .gallery-item.tall {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-        }
-
-
-        /* Footer */
-        footer {
-            background: #1f1014;
-            color: rgba(255,255,255,0.6);
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
-        }
-
-        /* Language-specific display */
-        .lang-en { display: none; }
-        .lang-zh { display: block; }
-
-        body.english .lang-en { display: block; }
-        body.english .lang-zh { display: none; }
-        body.english .lang-zh-inline { display: none; }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .hero-stats {
-                justify-content: center;
-            }
-            
-            .profile-img-container {
-                width: 250px;
-                height: 250px;
-                margin-top: 2rem;
-            }
-            
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .timeline-item {
-                grid-template-columns: 1fr;
-            }
-            
-            .timeline-item::before {
-                left: 20px;
-            }
-            
-            .timeline-date {
-                text-align: left;
-                margin-bottom: 0.5rem;
-            }
-            
-            .timeline-content {
-                margin-left: 0;
-            }
-            
-            .timeline-content::before {
-                left: -30px;
-            }
-        }
-
-        /* Education | Experience side by side */
-        .two-col {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: stretch;
-        }
-        #experience { scroll-margin-top: 5rem; }
-        .two-col > div { display: flex; flex-direction: column; }
-        .two-col .timeline-container { flex: 1; display: flex; flex-direction: column; width: 100%; }
-        .two-col .timeline-item { flex: 1 1 auto; grid-template-rows: auto 1fr; }
-        .two-col .timeline-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-        .two-col > div:first-child .details { font-size: 1.1rem; line-height: 1.95; }
-        .two-col > div:first-child .timeline-content h3 { font-size: 1.35rem; }
-        .two-col > div:first-child .timeline-content { padding: 1.75rem 2rem; }
-        .earlier-list { list-style: none; color: var(--text-light); font-size: 0.95rem; }
-        .earlier-list li { margin-bottom: 0.6rem; line-height: 1.7; }
-        .earlier-list li:last-child { margin-bottom: 0; }
-        .earlier-list b { color: var(--secondary); font-weight: 600; margin-right: 0.4rem; }
-        .two-col .section-header { margin-bottom: 2rem; }
-        .two-col .section-header h2 { font-size: 2rem; }
-        .two-col .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; margin-bottom: 1.25rem; }
-        .two-col .timeline-item::before, .two-col .timeline-content::before { display: none; }
-        .two-col .timeline-date { text-align: left; }
-        .two-col .timeline-content { margin-left: 0; padding: 1.25rem 1.5rem; }
-        .two-col .timeline-content h3 { font-size: 1.1rem; }
-        @media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
-
-        /* Loading Animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
+            --primary: #8c2f39;   /* burgundy */
+            --gold: #b8954f;
+            --gold-soft: #c9a961;
+            --ink: #1f1b1c;
+            --text: #33302f;
+            --muted: #6b6461;
+            --line: #e6e1dc;
+            --bg: #ffffff;
+            --bg-soft: #faf7f4;
+            --serif: 'Source Serif 4', 'Noto Serif TC', serif;
+            --sans: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--sans); color: var(--text); background: var(--bg); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        img { max-width: 100%; display: block; }
+
+        /* bilingual: any element can carry .zh / .en */
+        body.english .zh, body:not(.english) .en { display: none !important; }
+
+        /* ---------- layout ---------- */
+        .layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+
+        /* ---------- sidebar ---------- */
+        .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 2.25rem 2rem 1.5rem; border-right: 1px solid var(--line); background: var(--bg-soft); display: flex; flex-direction: column; }
+        .avatar { width: 170px; height: 170px; margin-left: auto; margin-right: auto; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 24px rgba(140, 47, 57, .15); margin-bottom: 1rem; }
+        .sidebar h1 { font-family: 'Noto Serif TC', serif; font-size: 1.85rem; line-height: 1.2; color: var(--ink); }
+        .sidebar h1 span { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--gold); margin-top: .2rem; }
+        .sidebar .role { font-size: .92rem; color: var(--primary); font-weight: 600; margin: .9rem 0 .4rem; line-height: 1.6; }
+        .sidebar .affil { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+        .badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 1rem; }
+        .badge { font-size: .75rem; padding: .2rem .65rem; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+        .badge i { color: var(--gold); margin-right: .25rem; }
+        .side-nav { border-top: 1px solid var(--line); padding-top: .75rem; margin-bottom: 1rem; }
+        .side-nav a { display: block; color: var(--text); font-size: .92rem; padding: .2rem 0 .2rem .9rem; border-left: 2px solid transparent; transition: .2s; }
+        .side-nav a:hover, .side-nav a.active { color: var(--primary); border-left-color: var(--primary); text-decoration: none; }
+        .side-contact { font-size: .84rem; color: var(--muted); line-height: 1.9; margin-top: auto; }
+        .side-contact i { width: 1.2rem; color: var(--gold); }
+        .side-contact a { color: var(--text); }
+        .side-contact a.btn-primary { color: #fff; }
+        .side-actions { display: flex; gap: .5rem; margin-top: .75rem; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .6rem 1.1rem; border-radius: 8px; font-size: .88rem; font-weight: 600; cursor: pointer; border: 1px solid var(--primary); transition: .2s; font-family: inherit; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #73252e; text-decoration: none; }
+        .btn-outline { background: transparent; color: var(--primary); }
+        .btn-outline:hover { background: rgba(140, 47, 57, .06); text-decoration: none; }
+        .lang-btn { position: fixed; top: 1.25rem; right: 1.5rem; z-index: 50; padding: .4rem .95rem; border-radius: 99px; background: #fff; color: var(--primary); border: 1px solid var(--primary); font-weight: 600; font-size: .82rem; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+        .lang-btn:hover { background: var(--primary); color: #fff; }
+
+        /* ---------- main ---------- */
+        main { padding: 3.5rem 4rem 4rem; max-width: 920px; }
+        section { padding: 2.75rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+        section:first-child { padding-top: 0; }
+        section:last-of-type { border-bottom: 0; }
+        h2.sec { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 1.5rem; display: flex; align-items: baseline; gap: .75rem; }
+        h2.sec::before { content: ""; width: 26px; height: 3px; background: var(--primary); align-self: center; flex-shrink: 0; }
+        h2.sec small { font-family: var(--sans); font-size: .8rem; font-weight: 500; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; }
+        h3.sub { font-family: var(--serif); font-size: 1.12rem; color: var(--primary); margin: 2rem 0 1rem; }
+        p { margin-bottom: 1rem; }
+        .lead { font-size: 1.06rem; color: var(--ink); }
+
+        /* stats */
+        .stats { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line); border-radius: 12px; margin: 1.75rem 0 .5rem; background: var(--bg-soft); }
+        .stat { padding: 1.1rem .5rem; text-align: center; border-right: 1px solid var(--line); }
+        .stat:last-child { border-right: 0; }
+        .stat b { display: block; font-family: var(--serif); font-size: 1.65rem; color: var(--primary); line-height: 1.2; }
+        .stat > span { font-size: .74rem; color: var(--muted); line-height: 1.4; display: block; margin-top: .3rem; }
+
+        /* profile */
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .box { border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem 1.5rem; background: #fff; }
+        .box h4 { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); margin-bottom: .8rem; }
+        .box h4 i { color: var(--gold); margin-right: .4rem; }
+        .check { list-style: none; font-size: .93rem; }
+        .check li { padding: .25rem 0 .25rem 1.4rem; position: relative; }
+        .check li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; color: var(--gold); font-size: .8rem; top: .45rem; }
+        .strengths { counter-reset: s; display: grid; gap: 1rem; }
+        .strength { display: grid; grid-template-columns: 2.4rem 1fr; gap: .9rem; font-size: .95rem; }
+        .strength::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-family: var(--serif); font-size: 1.3rem; color: var(--gold); font-weight: 700; line-height: 1.5; }
+        .strength b { color: var(--ink); display: block; }
+        .awards { list-style: none; font-size: .93rem; }
+        .awards li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+        .awards li:last-child { border: 0; }
+        .awards li > span:last-child { color: var(--primary); font-weight: 600; white-space: nowrap; }
+
+        /* CV entries */
+        .entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+        .entry:first-of-type { border-top: 0; padding-top: 0; }
+        .entry .date { font-size: .84rem; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+        .entry h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); line-height: 1.5; }
+        .entry .org { font-size: .9rem; color: var(--primary); font-weight: 500; margin-bottom: .4rem; }
+        .entry ul { margin-left: 1.1rem; font-size: .94rem; }
+        .entry li { margin-bottom: .15rem; }
+        .entry li::marker { color: var(--gold); }
+        .tags { margin-top: .6rem; }
+        .tag { display: inline-block; font-size: .75rem; padding: .15rem .6rem; border-radius: 99px; background: rgba(140, 47, 57, .07); color: var(--primary); margin: 0 .3rem .3rem 0; }
+        .entry.compact { padding: .9rem 0; }
+        .entry.compact h4 { font-size: 1rem; }
+
+        /* publications */
+        .pub { padding: 1rem 0 1rem 1.6rem; position: relative; border-top: 1px solid var(--line); font-size: .95rem; }
+        .pub:first-of-type { border-top: 0; }
+        .pub::before { content: "\f02d"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: 1.15rem; color: var(--gold); font-size: .8rem; }
+        .pub.talk::before { content: "\f130"; }
+        .pub.media::before { content: "\f1ea"; }
+        .pub .t { font-family: var(--serif); font-size: 1.03rem; color: var(--ink); font-weight: 600; line-height: 1.55; }
+        .pub .v { color: var(--muted); font-size: .88rem; font-style: italic; }
+        .pub .d { color: var(--text); font-size: .9rem; margin-top: .2rem; }
+        .pub .cite { background: var(--bg-soft); border-left: 3px solid var(--gold); padding: .6rem .9rem; margin-top: .6rem; font-size: .88rem; border-radius: 0 6px 6px 0; overflow-wrap: anywhere; }
+        .label { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: .1rem .5rem; border-radius: 4px; background: var(--primary); color: #fff; margin-right: .4rem; vertical-align: 2px; font-style: normal; }
+
+        /* tools */
+        .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .tool { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: .25s; color: inherit; }
+        .tool:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(140, 47, 57, .1); text-decoration: none; border-color: rgba(140,47,57,.3); }
+        .tool img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+        .tool-body { padding: 1rem 1.2rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+        .tool h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+        .tool p { font-size: .88rem; color: var(--muted); margin: .3rem 0 .7rem; flex: 1; }
+        .tool .go { font-size: .82rem; font-weight: 600; color: var(--primary); margin-top: .4rem; }
+
+        /* skills */
+        .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .skill { display: flex; justify-content: space-between; gap: .75rem; font-size: .9rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+        .skill:last-child { border: 0; }
+        .skill > span:last-child { color: var(--primary); font-weight: 600; white-space: nowrap; }
+
+        /* gallery */
+        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+        .g-item { position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3; background: var(--bg-soft); border: 0; padding: 0; }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+        .g-item:hover img { transform: scale(1.05); }
+        .g-item figcaption { position: absolute; inset: auto 0 0 0; padding: 1.5rem .8rem .55rem; background: linear-gradient(transparent, rgba(31,27,28,.75)); color: #fff; font-size: .82rem; text-align: left; }
+
+        /* documents */
+        .docs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .doc { display: flex; gap: 1rem; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; background: #fff; cursor: pointer; text-align: left; font-family: inherit; transition: .2s; }
+        .doc:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(140,47,57,.08); }
+        .doc i { font-size: 1.6rem; color: #fff; background: var(--primary); width: 52px; height: 52px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+        .doc b { display: block; color: var(--ink); font-size: 1rem; }
+        .doc span { font-size: .84rem; color: var(--muted); }
+
+        /* contact */
+        .contact-box { background: linear-gradient(135deg, #8c2f39, #5a1f2b); color: #fff; border-radius: 14px; padding: 2.25rem 2.5rem; }
+        .contact-box h3 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: .4rem; }
+        .contact-box p { opacity: .85; }
+        .contact-box .row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 1.2rem 0 1.5rem; font-size: .95rem; }
+        .contact-box a { color: #fff; }
+        .contact-box i { color: var(--gold-soft); margin-right: .4rem; }
+        .contact-box .btn { background: #fff; color: var(--primary); border-color: #fff; }
+        footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem 0 0; }
+
+        /* overlays */
+        .overlay { position: fixed; inset: 0; background: rgba(20, 16, 17, .92); z-index: 100; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 2rem; }
+        .overlay.active { display: flex; }
+        .overlay-close { position: fixed; top: 1rem; right: 1.5rem; color: #fff; font-size: 2.4rem; background: none; border: 0; cursor: pointer; line-height: 1; z-index: 101; }
+        #lightbox img { max-height: 85vh; max-width: 92vw; border-radius: 6px; }
+        #lightbox-caption { color: #fff; margin-top: .8rem; }
+        #doc-viewer { justify-content: flex-start; overflow-y: auto; }
+        .doc-page { max-width: 860px; width: 100%; margin: 0 auto 1rem; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.4); user-select: none; -webkit-user-select: none; }
+        .doc-page img { width: 100%; pointer-events: none; }
+
+        /* fade-in */
+        .fade-in { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-in.visible { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+        /* ---------- responsive ---------- */
+        /* short laptop screens: keep the whole sidebar visible without scrolling */
+        @media (min-width: 861px) and (max-height: 960px) {
+            .avatar { width: 120px; height: 120px; }
+            .badges, .side-contact > div:not(.side-actions) { display: none; }
+            .side-nav a { padding-top: .12rem; padding-bottom: .12rem; }
+        }
+        @media (max-width: 1100px) {
+            main { padding: 3rem 2.5rem; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .stat:nth-child(3) { border-right: 0; }
+            .stat:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+            .skills { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 2.5rem 1.25rem 1.25rem; align-items: center; text-align: center; }
+            .badges, .side-actions { justify-content: center; }
+            .side-nav { display: flex; overflow-x: auto; gap: .25rem; width: 100%; border-top: 1px solid var(--line); padding: .75rem 0 .25rem; margin: 0; order: 10; }
+            .side-nav a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: .3rem .6rem; font-size: .85rem; }
+            .side-nav a.active { border-bottom-color: var(--primary); }
+            .side-contact { margin: .5rem 0 1rem; }
+            main { padding: 2rem 1.25rem 3rem; }
+            .two, .tools, .docs, .skills { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: 1fr 1fr; }
+            .entry { grid-template-columns: 1fr; gap: .2rem; }
+            .contact-box { padding: 1.75rem 1.5rem; }
+            .lang-btn { top: .75rem; right: .75rem; }
         }
     </style>
 </head>
 <body>
+<button class="lang-btn" onclick="toggleLanguage()" aria-label="Switch language"><span class="zh">EN</span><span class="en">中文</span></button>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">ROY WANG</a>
-            <ul class="nav-links">
-                <li><a href="#about" class="lang-zh">關於我</a><a href="#about" class="lang-en">About</a></li>
-                <li><a href="#education" class="lang-zh">學歷</a><a href="#education" class="lang-en">Education</a></li>
-                <li><a href="#experience" class="lang-zh">經歷</a><a href="#experience" class="lang-en">Experience</a></li>
-                <li><a href="#ai-tools" class="lang-zh">AI工具</a><a href="#ai-tools" class="lang-en">AI Tools</a></li>
-                <li><a href="#gallery" class="lang-zh">生活足跡</a><a href="#gallery" class="lang-en">Gallery</a></li>
-                <li><a href="#research" class="lang-zh">研究發表</a><a href="#research" class="lang-en">Research</a></li>
-                <li><a href="#documents" class="lang-zh">文件檔案</a><a href="#documents" class="lang-en">Documents</a></li>
-                <li><a href="#contact" class="lang-zh">聯絡我</a><a href="#contact" class="lang-en">Contact</a></li>
-                <li><button class="lang-toggle" onclick="toggleLanguage()">
-                    <span class="lang-zh">EN</span>
-                    <span class="lang-en">中文</span>
-                </button></li>
-            </ul>
-            <div class="mobile-menu" onclick="toggleMobileMenu()">
-                <i class="fas fa-bars"></i>
+<div class="layout">
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar">
+        <img class="avatar" src="images/profile.jpg" alt="王智城 Roy Wang">
+        <h1>王智城<span>Roy Wang</span></h1>
+        <div class="role zh">應用語言學實務研究者｜中英雙語教師</div>
+        <div class="role en">Applied Linguist · Bilingual Educator · Researcher</div>
+        <div class="affil zh">國立臺灣師範大學 酷英平台專任助理<br>英國愛丁堡大學 應用語言學碩士</div>
+        <div class="affil en">Research Assistant, National Taiwan Normal University<br>MSc Applied Linguistics, University of Edinburgh</div>
+        <div class="badges">
+            <span class="badge"><i class="fas fa-graduation-cap"></i>Edinburgh MSc</span>
+            <span class="badge"><i class="fas fa-award"></i><span class="zh">對外華語教學認證</span><span class="en">TCSL Certified</span></span>
+            <span class="badge"><i class="fas fa-language"></i>TOEIC 990</span>
+            <span class="badge"><i class="fas fa-language"></i>IELTS 8.0</span>
+        </div>
+        <nav class="side-nav" aria-label="Sections">
+            <a href="#about"><span class="zh">關於我</span><span class="en">About</span></a>
+            <a href="#profile"><span class="zh">專業簡介</span><span class="en">Profile</span></a>
+            <a href="#experience"><span class="zh">工作經歷</span><span class="en">Experience</span></a>
+            <a href="#education"><span class="zh">學歷</span><span class="en">Education</span></a>
+            <a href="#research"><span class="zh">研究發表</span><span class="en">Research</span></a>
+            <a href="#ai-tools"><span class="zh">AI 教學工具</span><span class="en">AI Tools</span></a>
+            <a href="#skills"><span class="zh">專業技能</span><span class="en">Skills</span></a>
+            <a href="#gallery"><span class="zh">生活足跡</span><span class="en">Life</span></a>
+            <a href="#documents"><span class="zh">證照文件</span><span class="en">Documents</span></a>
+            <a href="#contact"><span class="zh">聯絡我</span><span class="en">Contact</span></a>
+        </nav>
+        <div class="side-contact">
+            <div><i class="fas fa-envelope"></i><a href="mailto:c.wanglanguage@outlook.com">c.wanglanguage@outlook.com</a></div>
+            <div><i class="fas fa-phone"></i><a href="tel:+886966726858">0966-726-858</a></div>
+            <div class="side-actions">
+                <a class="btn btn-primary" href="mailto:c.wanglanguage@outlook.com"><i class="fas fa-paper-plane"></i><span class="zh">聯絡我</span><span class="en">Contact</span></a>
+                <button class="btn btn-outline" onclick="openDoc('cv', 2)"><i class="fas fa-file-lines"></i>CV</button>
             </div>
         </div>
-    </nav>
+    </aside>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-content fade-in">
-                <h1 class="lang-zh">王智城 <span style="color: var(--secondary);">Roy Wang</span></h1>
-                <h1 class="lang-en">Roy <span style="color: var(--secondary);">Wang</span> 王智城</h1>
-                
-                <p class="subtitle lang-zh">應用語言學實務研究者｜中英雙語教師</p>
-                <p class="subtitle lang-en">Applied Linguist | Bilingual Educator | Researcher</p>
-                
-                <p class="tagline lang-zh">
-                    英國愛丁堡大學應用語言學碩士（Merit），專長語料庫語言學、社會語言學與二語習得。七年英語教學經驗，致力於將語言學研究轉化為高效能教學實踐。
-                </p>
-                <p class="tagline lang-en">
-                    MSc Applied Linguistics (Merit) from University of Edinburgh. Specializing in corpus linguistics, sociolinguistics, and SLA. 7 years English teaching experience bridging research and pedagogy.
-                </p>
-                    <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">10000+</span>
-                        <span class="stat-label lang-zh">每月語言學習軟體累積使用人數</span>
-                        <span class="stat-label lang-en">Monthly Users of Language-learning Tools</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">500+</span>
-                        <span class="stat-label lang-zh">教導學生數</span>
-                        <span class="stat-label lang-en">Number of Served Students</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">20+</span>
-                        <span class="stat-label lang-zh">設計語言教學軟體</span>
-                        <span class="stat-label lang-en">Number of Web-based Tools</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">7年</span>
-                        <span class="stat-label lang-zh">教學經驗</span>
-                        <span class="stat-label lang-en">Teaching Experience</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">990</span>
-                        <span class="stat-label">TOEIC</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">8.0</span>
-                        <span class="stat-label">IELTS</span>
-                    </div>
+    <!-- ================= Main ================= -->
+    <main>
+        <!-- About -->
+        <section id="about">
+            <h2 class="sec"><span class="zh">關於我</span><span class="en">About</span><small>About</small></h2>
+            <p class="lead zh">英國愛丁堡大學應用語言學碩士（Merit），專長語料庫語言學、社會語言學與二語習得。七年中英語教學經驗，橫跨企業多益、雅思與華語教學，並參與 EMI 課程研究；具 SSCI 期刊發表的研究訓練，並獨立開發 20+ 個 AI 語言教學工具。擅長以研究與數據為基礎設計課程，將語言學理論轉化為看得見成效的教學實踐與學習產品。</p>
+            <p class="lead en">MSc Applied Linguistics (Merit) from the University of Edinburgh, specializing in corpus linguistics, sociolinguistics and SLA. Seven years of English and Chinese teaching across corporate TOEIC, IELTS and TCSL, plus EMI course research; research training with an SSCI publication; and 20+ AI language-teaching tools built independently. I design evidence-based courses and turn linguistic theory into teaching and learning products with measurable results.</p>
+            <div class="stats">
+                <div class="stat"><b>10,000+</b><span class="zh">每月 AI 工具使用人數</span><span class="en">Monthly tool users</span></div>
+                <div class="stat"><b>500+</b><span class="zh">教導學生數</span><span class="en">Students taught</span></div>
+                <div class="stat"><b>20+</b><span class="zh">語言教學軟體</span><span class="en">Web-based tools</span></div>
+                <div class="stat"><b><span class="zh">7 年</span><span class="en">7 yrs</span></b><span class="zh">教學經驗</span><span class="en">Teaching</span></div>
+                <div class="stat"><b>990</b><span>TOEIC</span></div>
+                <div class="stat"><b>8.0</b><span>IELTS</span></div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="profile">
+            <h2 class="sec"><span class="zh">專業簡介</span><span class="en">Professional Profile</span><small>Profile</small></h2>
+            <h3 class="sub" style="margin-top:0"><span class="zh">教學理念</span><span class="en">Teaching Philosophy</span></h3>
+            <p class="zh">全心投入語言教學及研究的華語和英語老師。英語教學經驗七年，教學對象涵蓋國中到成人；內容從基礎文法到學術寫作到證照考試；除現場教學亦參與編撰題目、教學軟體 SaaS 設計、AI 融入語言教／學。年輕有活力且負責任，教學注重互動及口說，並自編文法生詞整理教材。</p>
+            <p class="en">A dedicated Chinese and English language teacher with seven years of experience teaching students from junior high to adults. Expertise ranges from basic grammar to academic writing and test preparation (TOEIC, IELTS). Beyond the classroom, I edit materials, design web-based tools (SaaS) and integrate AI into language teaching and learning. Energetic and responsible, with a focus on interactive speaking activities and self-developed teaching materials.</p>
+            <p class="zh">我希望將最適合學生的語言學理論與教學方法結合，為學生提供高效且有趣的學習體驗。今年於中央大學探索英文為授課語言（EMI）與問題導向學習（PBL）的結合；於臺灣師範大學研究 AI 融入語言教學以及網頁軟體電腦輔助語言教學（CALL）。</p>
+            <p class="en">I aim to integrate suitable linguistic theories with teaching methodologies to provide efficient and enjoyable learning experiences. Currently exploring the integration of English as a Medium of Instruction (EMI) and Problem-Based Learning (PBL) at National Central University, and working on computer-assisted language learning (CALL) at National Taiwan Normal University with a view to integrating AI in language teaching and learning.</p>
+
+            <h3 class="sub"><span class="zh">核心競爭優勢</span><span class="en">Core Strengths</span></h3>
+            <div class="strengths">
+                <div class="strength"><div><b><span class="zh">三棲稀缺組合</span><span class="en">A rare three-way combination</span></b><span class="zh">7 年語言教學實務（累計 500+ 名學生）＋ 愛丁堡大學應用語言學碩士研究訓練（SSCI 期刊發表）＋ 20+ 個 AI 語言學習工具開發，三者交叉正是語言教育科技最稀缺的人才輪廓。</span><span class="en">Seven years of teaching practice (500+ students) + Edinburgh applied-linguistics research training (SSCI publication) + 20+ AI language-learning tools: the intersection is the rarest profile in language-education technology.</span></div></div>
+                <div class="strength"><div><b><span class="zh">把教學問題轉化為可運作的產品</span><span class="en">Turning teaching problems into working products</span></b><span class="zh">從學習者需求分析、課程與評量設計，到 AI 工具實作與雲端部署，具備端到端獨立交付能力；工具每月服務 10,000+ 名學習者。</span><span class="en">End-to-end delivery from needs analysis and course/assessment design to AI tool implementation and cloud deployment; the tools serve 10,000+ learners every month.</span></div></div>
+                <div class="strength"><div><b><span class="zh">量化驗證能力</span><span class="en">Quantitative validation</span></b><span class="zh">多益 TOEIC 990、雅思 IELTS 8.0；能以 R 執行多層次模型（MLM）與變異數分析，用實證數據檢驗教學介入成效，而非僅憑經驗判斷。</span><span class="en">TOEIC 990 and IELTS 8.0; uses R for multi-level modeling (MLM) and ANOVA to test the effect of teaching interventions with evidence rather than intuition.</span></div></div>
+                <div class="strength"><div><b><span class="zh">英語與華語雙軌、跨文化即戰力</span><span class="en">Dual English–Chinese teaching, cross-cultural ready</span></b><span class="zh">中文母語、英文 C2、西班牙文 A2；持教育部對外華語教學能力證書，曾赴西班牙交換，能直接面對不同語言背景的學習者。</span><span class="en">Native Chinese, English C2, Spanish A2; holds the MOE TCSL certificate and studied abroad in Spain, so can work directly with learners from different language backgrounds.</span></div></div>
+                <div class="strength"><div><b><span class="zh">研究與實務雙軌並進</span><span class="en">Research and practice in parallel</span></b><span class="zh">SSCI 期刊論文 1 篇、國際研討會論文 4 篇、媒體評論 2 篇；研究直接回饋到課程設計、教材編寫與教學決策。</span><span class="en">One SSCI paper, four international conference papers and two media commentaries; research feeds directly into course design, materials and teaching decisions.</span></div></div>
+            </div>
+
+            <div class="two" style="margin-top:2rem">
+                <div class="box">
+                    <h4><i class="fas fa-star"></i><span class="zh">研究專長</span><span class="en">Research Expertise</span></h4>
+                    <ul class="check">
+                        <li><span class="zh">語料庫語言學</span><span class="en">Corpus Linguistics</span></li>
+                        <li><span class="zh">電腦輔助語言教學（CALL）</span><span class="en">Computer-Assisted Language Learning (CALL)</span></li>
+                        <li><span class="zh">社會語言學與語言意識形態</span><span class="en">Sociolinguistics & Language Ideologies</span></li>
+                        <li><span class="zh">二語語法對比與習得</span><span class="en">SLA & Contrastive Grammar</span></li>
+                        <li><span class="zh">英文為授課語言（EMI）</span><span class="en">English as a Medium of Instruction (EMI)</span></li>
+                    </ul>
                 </div>
-                
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary lang-zh">
-                        <i class="fas fa-envelope"></i> 聯絡我
-                    </a>
-                    <a href="#contact" class="btn btn-primary lang-en">
-                        <i class="fas fa-envelope"></i> Contact Me
-                    </a>
-                    <a href="#documents" class="btn btn-secondary lang-zh">
-                        <i class="fas fa-file-alt"></i> 查看文件
-                    </a>
-                    <a href="#documents" class="btn btn-secondary lang-en">
-                        <i class="fas fa-file-alt"></i> View Documents
-                    </a>
+                <div class="box">
+                    <h4><i class="fas fa-trophy"></i><span class="zh">獎項與獎學金（累計逾 NT$226,000）</span><span class="en">Awards (over NT$226,000)</span></h4>
+                    <ul class="awards">
+                        <li><span><span class="zh">學海飛鷹獎學金（教育部）</span><span class="en">Study Abroad Scholarship (MOE)</span></span><span>NT$96,000</span></li>
+                        <li><span><span class="zh">朱順一合勤獎學金</span><span class="en">Chu Shun-Yi Compal Scholarship</span></span><span>NT$100,000</span></li>
+                        <li><span><span class="zh">書卷獎 ×6</span><span class="en">Dean's List ×6</span></span><span>NT$30,000</span></li>
+                    </ul>
                 </div>
             </div>
-            
-            <div class="hero-image fade-in">
-                <div class="profile-img-container">
-                    <!-- Upload your photo to a folder named 'images' and rename it to profile.jpg -->
-                    <img src="images/profile.jpg" alt="王智城 Roy Wang" onerror="this.src='https://via.placeholder.com/350x350/0f4c81/ffffff?text=RW'">
-                </div>
-                <div class="floating-badge badge-1">
-                    <i class="fas fa-award"></i>
-                    <span class="lang-zh">愛丁堡大學碩士</span>
-                    <span class="lang-en">Edinburgh MSc</span>
-                </div>
-                <div class="floating-badge badge-2">
-                    <i class="fas fa-certificate"></i>
-                    <span class="lang-zh">教育部對外華語教學認證</span>
-                    <span class="lang-en">TCSL Certified</span>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">專業簡介</h2>
-            <h2 class="lang-en">Professional Profile</h2>
-            <p class="lang-zh">橫跨學術研究與實務教學的語言教育專家</p>
-            <p class="lang-en">Bridging academic research and language pedagogy</p>
-        </div>
-        
-        <div class="about-grid">
-            <div class="about-content fade-in">
-                <div class="highlight-box">
-                    <h4 class="lang-zh"><i class="fas fa-chalkboard-teacher"></i> 教學理念 & 專業</h4>
-                    <h4 class="lang-en"><i class="fas fa-chalkboard-teacher"></i> Teaching Philosophy & Professionalism</h4>
-                    <p class="lang-zh">
-                    全心投入語言教學及研究的華語和英語老師。英語教學經驗七年，教學對象涵蓋國中到成人；內容從基礎文法到學術寫作到證照考試；除現場教學亦參與編撰題目、教學軟體SaaS 設計、AI 融入語言教/學。年輕有活力且負責任，教學注重互動及口說，並自編文法生詞整理教材。
-                </p>
-                <p class="lang-en">
-                    A dedicated Chinese and English language teacher with seven years of experience teaching students from junior high to adults. Expertise ranges from basic grammar to academic writing and test preparation (TOEIC, IELTS). In addition to teaching, also skill at material editing as well as web-based tools (SaaS) designs and programming with AI tools. Young, energetic, and responsible, with a focus on interactive speaking activities and self-developed teaching materials.
-                </p>
-                <p class="lang-zh">
-                    我希望將最適合學生的語言學理論與教學方法結合，為學生提供高效且有趣的學習體驗。今年於中央大學探索英文為授課語言（EMI）與問題導向學習（PBL）的結合；於台灣師範大學研究 AI 融入語言教學以及網頁軟體電腦輔助語言教學 (CALL)。
-                </p>
-                <p class="lang-en">
-                    I aim to integrate suitable linguistic theories with teaching methodologies to provide efficient and enjoyable learning experiences. Currently exploring the integration of English as a Medium of Instruction (EMI) and Problem-Based Learning (PBL) at National Central University. Working on computer assisted language learning (CALL) in National Taiwan Normal University with a view to integrating AI in language learning and teaching.
-                </p>
-                </div>
-                <div class="highlight-box">
-                    <h4 class="lang-zh"><i class="fas fa-star"></i> 核心專長</h4>
-                    <h4 class="lang-en"><i class="fas fa-star"></i> Core Expertise</h4>
-                    <ul class="credentials-list">
-                        <li><i class="fas fa-check-circle"></i> 
-                            <span class="lang-zh">語料庫語言學 (Corpus Linguistics)</span>
-                            <span class="lang-en">Corpus Linguistics</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i> 
-                            <span class="lang-zh">電腦輔助語言教學 (Computer Assisted Language Learning)</span>
-                            <span class="lang-en">Computer Assisted Language Learning</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i> 
-                            <span class="lang-zh">社會語言學與語言意識形態</span>
-                            <span class="lang-en">Sociolinguistics & Language Ideologies</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i> 
-                            <span class="lang-zh">二語語法對比與習得</span>
-                            <span class="lang-en">Second Language Acquisition & Contrastive Grammar</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i> 
-                            <span class="lang-zh">英文為授課語言 (EMI)</span>
-                            <span class="lang-en">English as a Medium of Instruction (EMI)</span>
-                        </li>
+        <!-- Experience -->
+        <section id="experience">
+            <h2 class="sec"><span class="zh">工作經歷</span><span class="en">Professional Experience</span><small>Experience</small></h2>
+
+            <div class="entry fade-in">
+                <div class="date"><span class="zh">2025 – 今</span><span class="en">2025 – Present</span></div>
+                <div>
+                    <h4><span class="zh">外部諮詢專家</span><span class="en">External Consultant</span></h4>
+                    <div class="org"><span class="zh">教育部教學實踐研究計畫</span><span class="en">MOE Teaching Practice Research Project</span></div>
+                    <ul class="zh">
+                        <li>融入問題導向教學（PBL）於 EMI 課程「線性系統」，提升學生英語學術口說與自信。</li>
+                        <li>負責撰寫計畫之研究設計、文獻探討與研究分析。</li>
+                        <li>專案經費：NT$500,000（進行中）</li>
+                    </ul>
+                    <ul class="en">
+                        <li>Incorporating Problem-Based Learning (PBL) into the EMI course "Linear System" to improve students' academic English speaking and confidence.</li>
+                        <li>Responsible for writing the research design, literature review and analysis.</li>
+                        <li>Project funding: NT$500,000 (ongoing)</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="about-content fade-in">
-                <div class="highlight-box">
-                    <h4 class="lang-zh"><i class="fas fa-medal"></i> 核心競爭優勢</h4>
-                    <h4 class="lang-en"><i class="fas fa-medal"></i> Core Competitive Strengths</h4>
-                    <ul class="adv-list">
-                        <li>
-                            <span class="lang-zh"><strong>一、三棲稀缺組合</strong> 7 年語言教學實務（累計 500+ 名學生）＋ 愛丁堡大學應用語言學碩士研究訓練（SSCI 期刊發表）＋ 20+ 個 AI 語言學習工具開發，三者交叉正是語言教育科技最稀缺的人才輪廓。</span>
-                            <span class="lang-en"><strong>1. A rare three-way combination</strong> Seven years of teaching practice (500+ students) + Edinburgh applied-linguistics research training (SSCI publication) + 20+ AI language-learning tools: the intersection is the rarest profile in language-education technology.</span>
-                        </li>
-                        <li>
-                            <span class="lang-zh"><strong>二、把教學問題轉化為可運作的產品</strong> 從學習者需求分析、課程與評量設計，到 AI 工具實作與雲端部署，具備端到端獨立交付能力；工具每月服務 10,000+ 名學習者。</span>
-                            <span class="lang-en"><strong>2. Turning teaching problems into working products</strong> End-to-end delivery from needs analysis and course/assessment design to AI tool implementation and cloud deployment; the tools serve 10,000+ learners every month.</span>
-                        </li>
-                        <li>
-                            <span class="lang-zh"><strong>三、量化驗證能力</strong> 多益 TOEIC 990、雅思 IELTS 8.0；能以 R 執行多層次模型（MLM）與變異數分析，用實證數據檢驗教學介入成效，而非僅憑經驗判斷。</span>
-                            <span class="lang-en"><strong>3. Quantitative validation</strong> TOEIC 990 and IELTS 8.0; uses R for multi-level modeling (MLM) and ANOVA to test the effect of teaching interventions with evidence rather than intuition.</span>
-                        </li>
-                        <li>
-                            <span class="lang-zh"><strong>四、英語與華語雙軌、跨文化即戰力</strong> 中文母語、英文 C2、西班牙文 A2；持教育部對外華語教學能力證書，曾赴西班牙交換，能直接面對不同語言背景的學習者。</span>
-                            <span class="lang-en"><strong>4. Dual English–Chinese teaching, cross-cultural ready</strong> Native Chinese, English C2, Spanish A2; holds the MOE TCSL certificate and studied abroad in Spain, so can work directly with learners from different language backgrounds.</span>
-                        </li>
-                        <li>
-                            <span class="lang-zh"><strong>五、研究與實務雙軌並進</strong> SSCI 期刊論文 1 篇、國際研討會論文 4 篇、媒體評論 2 篇；研究直接回饋到課程設計、教材編寫與教學決策。</span>
-                            <span class="lang-en"><strong>5. Research and practice in parallel</strong> One SSCI paper, four international conference papers and two media commentaries; research feeds directly into course design, materials and teaching decisions.</span>
-                        </li>
+            <div class="entry fade-in">
+                <div class="date">2025/06 – 2025/10</div>
+                <div>
+                    <h4><span class="zh">企業多益約聘教師</span><span class="en">Contract TOEIC Instructor (Corporate)</span></h4>
+                    <div class="org"><span class="zh">台灣蒙地拿股份有限公司</span><span class="en">Montana Taiwan Co., Ltd.</span></div>
+                    <ul class="zh">
+                        <li>負責 3 個月、10 人班的多益商業英語衝刺課程（目標 700 分），學生成績平均進步約 120 分。</li>
+                        <li>為期 1 個月的口語課程，負責 8 人小班商務英語會話練習。</li>
                     </ul>
-                </div>
-                <div class="highlight-box">
-                    <h4 class="lang-zh"><i class="fas fa-trophy"></i> 獎項與獎學金（累計逾 NT$226,000）</h4>
-                    <h4 class="lang-en"><i class="fas fa-trophy"></i> Awards & Scholarships (over NT$226,000 in total)</h4>
-                    <ul class="credentials-list">
-                        <li><i class="fas fa-check-circle"></i>
-                            <span class="lang-zh">學海飛鷹獎學金 NT$96,000（教育部）</span>
-                            <span class="lang-en">Study Abroad Scholarship (MOE) NT$96,000</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <span class="lang-zh">朱順一合勤獎學金 NT$100,000</span>
-                            <span class="lang-en">Chu Shun-Yi Compal Scholarship NT$100,000</span>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <span class="lang-zh">書卷獎 ×6 NT$30,000</span>
-                            <span class="lang-en">Dean's List ×6 NT$30,000</span>
-                        </li>
+                    <ul class="en">
+                        <li>Taught a 3-month TOEIC business English intensive course (target: 700) for a 10-person corporate class; students improved by about 120 points on average.</li>
+                        <li>Led a 1-month speaking course with business English conversation practice for a class of 8.</li>
                     </ul>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Education Section -->
-    <section id="education" style="background: #f8f9fa;">
-      <div class="two-col">
-       <div>
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">教育背景</h2>
-            <h2 class="lang-en">Education</h2>
-        </div>
-        
-        <div class="timeline-container">
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2023/09 - 2024/08</div>
-                <div class="timeline-content">
-                    <span class="institution">The University of Edinburgh, UK</span>
-                    <h3 class="lang-zh">應用語言學碩士 (MSc Applied Linguistics)</h3>
-                    <h3 class="lang-en">MSc Applied Linguistics</h3>
-                    <p class="details lang-zh">
-                        畢業等級：優良 (Merit)<br>
-                        論文：台灣2030雙語政策的語言意識形態研究（獲高度評價畢業論文獎）<br>
-                        專修：語料庫輔助論述分析、社會語言學、二語習得<br>
-                        成果：論文成果於 Bilingual Matters Symposium 2025（愛丁堡，線上）發表
-                    </p>
-                    <p class="details lang-en">
-                        Degree Classification: Merit<br>
-                        Dissertation: Language Ideologies toward Taiwan's 2030 Bilingual Policy<br>
-                        Award: Highly Commended Dissertation Award<br>
-                        Focus: Corpus-assisted discourse analysis, sociolinguistics, SLA<br>
-                        Outcome: Presented at Bilingual Matters Symposium 2025 (Edinburgh, virtual)
-                    </p>
-                    <span class="tag">Merit</span>
-                    <span class="tag">Dissertation Award</span>
-                </div>
-            </div>
-            
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2022/09 - 2023/02</div>
-                <div class="timeline-content">
-                    <span class="institution">La Universidad de Deusto, Spain</span>
-                    <h3 class="lang-zh">現代語言學位交換 (Modern Language Exchange)</h3>
-                    <h3 class="lang-en">Modern Language Exchange Program</h3>
-                    <p class="details lang-zh">現代語言學系交換；西班牙語言與文化研習<br>成果：西班牙文 A2，累積跨文化學習經驗</p>
-                    <p class="details lang-en">Exchange in the Modern Languages department; Spanish language and cultural studies<br>Outcome: Spanish A2 and cross-cultural learning experience</p>
-                    <span class="tag">Spanish A2</span>
-                    <span class="tag">Cultural Exchange</span>
-                </div>
-            </div>
-            
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2019/09 - 2023/06</div>
-                <div class="timeline-content">
-                    <span class="institution">National Central University, Taiwan</span>
-                    <h3 class="lang-zh">英美文學學士 (BA in English)</h3>
-                    <h3 class="lang-en">Bachelor of Arts in English</h3>
-                    <p class="details lang-zh">
-                        GPA: 4.25/4.3（全系第一畢業；書卷獎 x6）<br>
-                        雙專長：華語文教學學分學程（2025年取得教育部對外華語教學能力證書）<br>
-                        榮譽：斐陶斐榮譽學會會員 (Phi Tau Phi)
-                    </p>
-                    <p class="details lang-en">
-                        GPA: 4.25/4.3 (Top graduate of the department; Dean's List x6)<br>
-                        Minor: Teaching Chinese as a Second Language (TCSL Certificate)<br>
-                        Honors: Phi Tau Phi Scholastic Honor Society
-                    </p>
-                    <span class="tag">GPA 4.25/4.3</span>
-                    <span class="tag">Phi Tau Phi</span>
-                    <span class="tag">TCSL Certified</span>
-                </div>
-            </div>
-        </div>
-       </div>
-
-       <div id="experience">
-        <!-- Experience Section -->
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">工作經歷</h2>
-            <h2 class="lang-en">Professional Experience</h2>
-        </div>
-        
-        <div class="timeline-container">
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025 - Present</div>
-                <div class="timeline-content">
-                    <span class="institution lang-zh">教育部教學實踐研究計畫</span>
-                    <span class="institution lang-en">MOE Teaching Practice Research Project</span>
-                    <h3 class="lang-zh">外部諮詢專家</h3>
-                    <h3 class="lang-en">External Consultant</h3>
-                    <p class="details lang-zh">融入問題導向教學（PBL）於 EMI 課程「線性系統」，提升學生英語學術口說與自信。<br>專案經費：NT$500,000（進行中）</p>
-                    <p class="details lang-en">Incorporating Problem-Based Learning (PBL) into the EMI course "Linear System" to improve students' academic English speaking and confidence.<br>Project funding: NT$500,000 (ongoing)</p>
-                </div>
-            </div>
-
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025/06 - 2025/10</div>
-                <div class="timeline-content">
-                    <span class="institution lang-zh">台灣蒙地拿股份有限公司</span>
-                    <span class="institution lang-en">Montana Taiwan Co., Ltd.</span>
-                    <h3 class="lang-zh">企業多益約聘教師</h3>
-                    <h3 class="lang-en">Contract TOEIC Instructor (Corporate)</h3>
-                    <p class="details lang-zh">規劃 3 個月、10 人班的多益 700 分衝刺課程。</p>
-                    <p class="details lang-en">Planned a 3-month TOEIC 700-point intensive course for a 10-person corporate class.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025/04 - Present</div>
-                <div class="timeline-content">
-                    <span class="institution lang-zh">菁英語言教育中心 & 半熟語言所｜正式教師</span>
-                    <span class="institution lang-en">Elite Language Education Center & Half-cooked Language Institute</span>
-                    <h3 class="lang-zh">英語教師</h3>
-                    <h3 class="lang-en">English Instructor</h3>
-                    <p class="details lang-zh">
-                        線上 / 實體整合式英文課程（詞彙、寫作、閱讀、文法、多益），單場線上課程最多 80 人、實體 30 人同步；自編整合式教材。
-                    </p>
-                    <p class="details lang-en">
-                        Online and in-person integrated English courses (vocabulary, writing, reading, grammar, TOEIC), with up to 80 online and 30 in-person students per session; self-developed materials.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025/04 - Present</div>
-                <div class="timeline-content">
-                    <span class="institution">National Taiwan Normal University</span>
-                    <h3 class="lang-zh">酷英平台碩士級專任助理</h3>
-                    <h3 class="lang-en">Research Assistant, CoolEnglish Platform</h3>
-                    <p class="details lang-zh">
-                        設計、建置與維護國教署酷英(CoolEnglish)英語線上學習平台大專部課程；開發 20+ 個 AI 語言學習工具（CoolTutor AI、Qgen AI、ESL Material Studio、Essay Marking 等），每月服務 10,000+ 名學習者。
-                    </p>
-                    <p class="details lang-en">
-                        Designing, building and maintaining university-level courses for the MOE CoolEnglish platform; developed 20+ AI language-learning tools (CoolTutor AI, Qgen AI, ESL Material Studio, Essay Marking, etc.) serving 10,000+ learners per month.
-                    </p>
-                    <span class="tag">AI in Education</span>
-                </div>
-            </div>
-            
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025/03 - Present</div>
-                <div class="timeline-content">
-                    <span class="institution">TKB Taiwan Knowledge Bank</span>
-                    <h3 class="lang-zh">洋碩美語正式教師</h3>
-                    <h3 class="lang-en">English Instructor</h3>
-                    <p class="details lang-zh">1v1-1v5英語口說課程；針對學生需求設計證照家教課程。</p>
-                    <p class="details lang-en">Small group speaking courses (1v1 to 1v5); customized certification exam preparation.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2021/11 - 2024</div>
-                <div class="timeline-content">
-                    <h3 class="lang-zh">更早經歷</h3>
-                    <h3 class="lang-en">Earlier Experience</h3>
-                    <ul class="earlier-list lang-zh">
-                        <li><b>2022/08–2023/08</b> 中央大學文學院｜網路語言研究助理：收集、分析網路流行語與跨語文化風格展演</li>
-                        <li><b>2022–2024</b> 中央大學語言中心｜華語教師 / 助教（Project Go，暑期日本學生華語密集課）</li>
-                        <li><b>2021/11–2023/08</b> 逗點教室 & 向品私人補習班｜英語教師：國高中一對一 / 團班課程、批改模擬考作文</li>
+            <div class="entry fade-in">
+                <div class="date"><span class="zh">2025/04 – 今</span><span class="en">2025/04 – Present</span></div>
+                <div>
+                    <h4><span class="zh">英語教師（正式教師）</span><span class="en">English Instructor</span></h4>
+                    <div class="org"><span class="zh">菁英語言教育中心 & 半熟語言所</span><span class="en">Elite Language Education Center & Half-cooked Language Institute</span></div>
+                    <ul class="zh">
+                        <li>線上／實體整合式英文課程，單場線上課程最多 80 人、實體 30 人同步；自編整合式教材。</li>
+                        <li>授課課程：進階文法、雅思寫作 & 閱讀、多益文法、進階閱讀、新聞英文。</li>
                     </ul>
-                    <ul class="earlier-list lang-en">
-                        <li><b>2022/08–2023/08</b> NCU College of Humanities | Research Assistant: collected and analyzed internet slang and cross-cultural stylistic performance</li>
-                        <li><b>2022–2024</b> NCU Language Center | Chinese Instructor / TA (Project Go, summer intensive for Japanese students)</li>
-                        <li><b>2021/11–2023/08</b> Douhao Classroom & Xiangpin Cram School | English Instructor: one-on-one and group classes for secondary students, mock-exam essay grading</li>
+                    <ul class="en">
+                        <li>Online and in-person integrated English courses, with up to 80 online and 30 in-person students per session; self-developed materials.</li>
+                        <li>Courses: Advanced Grammar, IELTS Writing & Reading, TOEIC Grammar, Advanced Reading, News English.</li>
                     </ul>
                 </div>
             </div>
-        </div>
-       </div>
-      </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">專業技能</h2>
-            <h2 class="lang-en">Skills & Competencies</h2>
-        </div>
-        
-        <div class="skills-grid">
-            <div class="skill-category fade-in">
-                <h3><i class="fas fa-language"></i> <span class="lang-zh">語言能力</span><span class="lang-en">Languages</span></h3>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="lang-zh">中文（母語）</span>
-                        <span class="lang-en">Chinese (Native)</span>
-                        <span>100%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 100%"></div>
-                    </div>
+            <div class="entry fade-in">
+                <div class="date"><span class="zh">2025/04 – 今</span><span class="en">2025/04 – Present</span></div>
+                <div>
+                    <h4><span class="zh">酷英平台碩士級專任助理</span><span class="en">Research Assistant, CoolEnglish Platform</span></h4>
+                    <div class="org"><span class="zh">國立臺灣師範大學</span><span class="en">National Taiwan Normal University</span></div>
+                    <ul class="zh">
+                        <li>設計、建置與維護國教署酷英（CoolEnglish）英語線上學習平台大專部課程，並編輯教材。</li>
+                        <li>撰寫研究計畫與論文。</li>
+                        <li>端到端蒐集學習軟體用戶回饋，迭代 20+ 個 AI 語言教學工具（CoolTutor AI、Qgen AI、ESL Material Studio、Essay Marking 等），每月服務 10,000+ 名學習者。</li>
+                    </ul>
+                    <ul class="en">
+                        <li>Designing, building and maintaining university-level courses and editing materials for the MOE CoolEnglish platform.</li>
+                        <li>Writing research proposals and papers.</li>
+                        <li>Collecting end-to-end user feedback and iterating on 20+ AI language-teaching tools (CoolTutor AI, Qgen AI, ESL Material Studio, Essay Marking, etc.) serving 10,000+ learners per month.</li>
+                    </ul>
+                    <div class="tags"><span class="tag">AI in Education</span><span class="tag">CALL</span></div>
                 </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="lang-zh">英文（近母語）</span>
-                        <span class="lang-en">English (Near-native)</span>
-                        <span>C2</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 95%"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="lang-zh">西班牙文</span>
-                        <span class="lang-en">Spanish</span>
-                        <span>A2</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 30%"></div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="skill-category fade-in">
-                <h3><i class="fas fa-tools"></i> <span class="lang-zh">研究工具</span><span class="lang-en">Research Tools</span></h3>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>R Language / Statistics</span>
-                        <span>Advanced</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>LancsBox / AntConc / CQPWeb</span>
-                        <span>Advanced</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>Multi-level Modeling / ANOVA</span>
-                        <span>Proficient</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 70%"></div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="skill-category fade-in">
-                <h3><i class="fas fa-chalkboard-teacher"></i> <span class="lang-zh">教學專長</span><span class="lang-en">Teaching</span></h3>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>EMI / PBL Integration</span>
-                        <span>Expert</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>Academic Writing</span>
-                        <span>Expert</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 95%"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span>Test Prep (TOEIC/IELTS)</span>
-                        <span>Expert</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 95%"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Tools Section -->
-    <section id="ai-tools" class="ai-tools">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">AI 語言學習工具</h2>
-            <h2 class="lang-en">AI Tools & Live Demos</h2>
-            <p class="lang-zh">結合語言教學、測驗生成與即時回饋的網頁工具</p>
-            <p class="lang-en">Language-learning products that connect pedagogy, assessment, and AI feedback</p>
-        </div>
-
-        <div class="ai-tools-grid">
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/cooltutor-ai-demo.png" alt="CoolTutor AI live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>CoolTutor AI</h3>
-                    <p class="lang-zh">面向英語學習者的 AI 家教工具，支援語法說明、學習引導與互動練習。</p>
-                    <p class="lang-en">An AI tutoring interface for English learners, built for grammar explanation, guided support, and interactive practice.</p>
-                    <div class="tool-tags">
-                        <span class="tag">AI Tutor</span>
-                        <span class="tag">English Learning</span>
-                        <span class="tag">Interactive Feedback</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://cooltutor-ai-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/qgen-ai-demo.png" alt="Qgen AI live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>Qgen AI</h3>
-                    <p class="lang-zh">協助教師從閱讀文本快速生成題目、選項與教學活動，降低備課負擔。</p>
-                    <p class="lang-en">A question-generation tool that helps teachers turn reading texts into assessment items and classroom activities.</p>
-                    <div class="tool-tags">
-                        <span class="tag">Question Generation</span>
-                        <span class="tag">Assessment</span>
-                        <span class="tag">Teacher Workflow</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://qgenai-v3-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/esl-material-studio-demo.png" alt="ESL Material Studio live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>ESL Material Studio</h3>
-                    <p class="lang-zh">AI 教材產生器，可由檔案或主題生成課堂講義、練習活動與教師可編輯素材。</p>
-                    <p class="lang-en">An AI-powered teaching material generator that turns files or topics into handouts, exercises, and editable classroom resources.</p>
-                    <div class="tool-tags">
-                        <span class="tag">Material Design</span>
-                        <span class="tag">Lesson Planning</span>
-                        <span class="tag">Teacher Resources</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://esl-material-studio-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/essay-marking-demo.png" alt="Essay Marking live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>Essay Marking</h3>
-                    <p class="lang-zh">支援手寫作文、PDF、Word 與直接輸入，提供 AI 作文診斷與中英雙語回饋。</p>
-                    <p class="lang-en">A writing feedback platform that supports handwritten essays, PDF/Word uploads, direct input, and bilingual diagnostic feedback.</p>
-                    <div class="tool-tags">
-                        <span class="tag">Writing Feedback</span>
-                        <span class="tag">Essay Assessment</span>
-                        <span class="tag">Bilingual Comments</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://essay-marking-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/tts-gemini-studio-demo.png" alt="TTS Gemini Studio live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>TTS Gemini Studio</h3>
-                    <p class="lang-zh">使用 Gemini Flash TTS 生成英語語音，支援多種聲線、客製化語音與對話生成。</p>
-                    <p class="lang-en">A Gemini Flash TTS studio for English audio generation, with multiple voices, customized narration, and dialogue output.</p>
-                    <div class="tool-tags">
-                        <span class="tag">Text-to-Speech</span>
-                        <span class="tag">Listening Materials</span>
-                        <span class="tag">Dialogue Audio</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://tts-gemini-studio-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="ai-tool-card fade-in">
-                <div class="tool-preview">
-                    <img src="images/lexicollocate-demo.png" alt="LexiCollocate live demo screenshot">
-                </div>
-                <div class="ai-tool-body">
-                    <h3>LexiCollocate</h3>
-                    <p class="lang-zh">學術詞彙與搭配詞查詢工具，協助學習者探索詞彙用法與寫作搭配。</p>
-                    <p class="lang-en">A lexicographic research assistant for academic vocabulary, collocations, and writing-oriented word use.</p>
-                    <div class="tool-tags">
-                        <span class="tag">Collocation</span>
-                        <span class="tag">Academic Vocabulary</span>
-                        <span class="tag">Corpus-informed</span>
-                    </div>
-                    <div class="tool-actions">
-                        <a href="https://lexicollocate-j75ecywwya-de.a.run.app" target="_blank" class="tool-link">
-                            <i class="fas fa-play"></i> <span class="lang-zh">開啟 Demo</span><span class="lang-en">Launch Demo</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Research Section -->
-    <section id="research" style="background: white;">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">研究 & 發表</h2>
-            <h2 class="lang-en">Research & Presentation</h2>
-        </div>
-        
-        <div class="fade-in">
-            <h3 class="research-category">Published Paper (SSCI)</h3>
-            <div class="research-item">
-                <h3>Styles and stereotypes: English and translingual practices in the neoliberal era</h3>
-                <div class="research-meta">Applied Linguistics Review | DOI: 10.1515/applirev-2024-0193</div>
-                <p>Liang, M.-Y., Wang, C.-C., &amp; Lee, S. (2026). Styles and stereotypes: English and translingual practices in the neoliberal era. <em>Applied Linguistics Review</em>. <a href="https://doi.org/10.1515/applirev-2024-0193" target="_blank" style="color: var(--primary);">https://doi.org/10.1515/applirev-2024-0193 <i class="fas fa-external-link-alt"></i></a></p>
             </div>
 
-            <h3 class="research-category">Conference Presentations</h3>
-            <div class="research-item">
-                <h3>Language Ideologies toward Taiwan's 2030 Bilingual Policy: Online Perception and Realities on the Ground</h3>
-                <div class="research-meta">Bilingual Matters Symposium 2025, University of Edinburgh (Virtual) | Mar 2025</div>
-                <p>Examining public and teacher perceptions of Taiwan's bilingual policy using corpus-assisted discourse analysis and ethnographic interviews.</p>
+            <div class="entry fade-in">
+                <div class="date"><span class="zh">2025/03 – 今</span><span class="en">2025/03 – Present</span></div>
+                <div>
+                    <h4><span class="zh">洋碩美語正式教師</span><span class="en">English Instructor</span></h4>
+                    <div class="org">TKB Taiwan Knowledge Bank</div>
+                    <ul class="zh"><li>1v1–1v5 英語口說課程；針對學生需求設計證照家教課程。</li></ul>
+                    <ul class="en"><li>Small-group speaking courses (1v1 to 1v5); customized certification exam preparation.</li></ul>
+                </div>
             </div>
-            
-            <div class="research-item">
-                <h3>Japanese and English L1 Learners' Acquisition of Chinese Connective Device yinwei</h3>
-                <div class="research-meta">The 14th World Conference on Chinese Language Teaching, Taitung, Taiwan | Nov 2024</div>
-                <p>Learner corpus-based study on Chinese connective acquisition (Co-authored with Li, M.-Y.).</p>
-            </div>
-            
-            <div class="research-item">
-                <h3>Jing-Jing Style: Playful Stylization and Translingual Politics in Digital Discourse</h3>
-                <div class="research-meta">EUROCALL 2024 Conference, Trnava, Slovakia (Virtual) | Aug 2024</div>
-                <p>Analysis of internet slang and translingual practices in digital communication (Co-authored with Liang, M.-Y., & Li, S.N.).</p>
-            </div>
-            
-            <div class="research-item">
-                <h3>The Indexicality of Deference: The Chinese Second Person Pronoun Nin</h3>
-                <div class="research-meta">7th International Symposium on Chinese Language and Discourse (ISCLD), Singapore | 2024</div>
-            </div>
-            
-            <div class="research-item">
-                <h3 class="lang-zh">訪談：2030雙語政策的理想目標，九位第一線教師眼中的骨感現實</h3>
-                <h3 class="lang-en">Interview: The Reality of 2030 Bilingual Policy from Teachers' Perspective</h3>
-                <div class="research-meta">The News Lens 關鍵評論網 | July 2024</div>
-                <p><a href="https://www.thenewslens.com/article/205087" target="_blank" style="color: var(--primary);">View Article <i class="fas fa-external-link-alt"></i></a></p>
-            </div>
-            <div class="research-item">
-                <h3 class="lang-zh">【投書】怎樣講英文才對？談語言焦慮、語言歧視和語言自信</h3>
-                <h3 class="lang-en">Op-ed: Which English Is "Right"? On Language Anxiety, Linguistic Discrimination and Language Confidence</h3>
-                <div class="research-meta">獨立評論@天下 CommonWealth Opinion | Oct 2023</div>
-                <p><a href="https://opinion.cw.com.tw/blog/profile/52/article/14067" target="_blank" style="color: var(--primary);">View Article <i class="fas fa-external-link-alt"></i></a></p>
-            </div>
-        </div>
-    </section>
 
+            <h3 class="sub"><span class="zh">更早經歷</span><span class="en">Earlier Experience</span></h3>
 
-    <!-- Personal Gallery Section -->
-    <section id="gallery" class="gallery">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">生活足跡</h2>
-            <h2 class="lang-en">Life & Journey</h2>
-            <p class="lang-zh">研究之餘，探索世界的每一個角落</p>
-            <p class="lang-en">Exploring the world beyond research and teaching</p>
-        </div>
-        
-        <div class="gallery-grid">
-            <!-- Photo 1: Professional/Academic -->
-            <div class="gallery-item wide fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_2.jpg" alt="學術發表 Presenting">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">學術發表</h4>
-                    <h4 class="lang-en">Academic Presentation</h4>
-                    <p class="lang-zh">分享研究成果</p>
-                    <p class="lang-en">Sharing research findings</p>
+            <div class="entry compact fade-in">
+                <div class="date">2022/08 – 2023/08</div>
+                <div>
+                    <h4><span class="zh">網路語言研究助理</span><span class="en">Research Assistant</span></h4>
+                    <div class="org"><span class="zh">中央大學文學院</span><span class="en">NCU College of Humanities</span></div>
+                    <ul class="zh"><li>收集並建立網路流行語語料，分析其語意演變與跨語文化風格展演，協助整理研究資料與文獻，奠定語料庫與社會語言學研究基礎。</li></ul>
+                    <ul class="en"><li>Collected internet-slang data and analyzed its semantic change and cross-cultural stylistic performance; organized research data and literature, building a foundation in corpus and sociolinguistic research.</li></ul>
                 </div>
             </div>
-            
-            <!-- Photo 2: Portrait/Life -->
-            <div class="gallery-item fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_1.jpg" alt="日常生活 Daily Life">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">日常</h4>
-                    <h4 class="lang-en">Daily Life</h4>
+            <div class="entry compact fade-in">
+                <div class="date">2022 – 2024</div>
+                <div>
+                    <h4><span class="zh">華語教師／助教（Project Go）</span><span class="en">Chinese Instructor / TA (Project Go)</span></h4>
+                    <div class="org"><span class="zh">中央大學語言中心</span><span class="en">NCU Language Center</span></div>
+                    <ul class="zh"><li>暑期日本學生華語密集課：協助密集課程教學與課後練習，依學習者母語背景調整講解方式，累積對外華語與跨文化教學經驗。</li></ul>
+                    <ul class="en"><li>Summer intensive for Japanese students: supported intensive classes and after-class practice, adapting explanations to learners' L1 background and gaining cross-cultural TCSL experience.</li></ul>
                 </div>
             </div>
-            
-            <!-- Photo 3: Tall portrait -->
-            <div class="gallery-item tall fade-in" onclick="openLightbox(this)">
-                <img src="images/My_photo.jpg" alt="個人寫真 Portrait">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">專業形象</h4>
-                    <h4 class="lang-en">Professional</h4>
+            <div class="entry compact fade-in">
+                <div class="date">2021/11 – 2023/08</div>
+                <div>
+                    <h4><span class="zh">英語教師</span><span class="en">English Instructor</span></h4>
+                    <div class="org"><span class="zh">逗點教室 & 向品私人補習班</span><span class="en">Douhao Classroom & Xiangpin Cram School</span></div>
+                    <ul class="zh"><li>國高中一對一／團班課程，依學生程度規劃進度與補強教材；批改模擬考作文並提供具體修改回饋，提升學生寫作與應考能力。</li></ul>
+                    <ul class="en"><li>One-on-one and group classes for secondary students, with pacing and supplementary materials tailored to each level; graded mock-exam essays with concrete feedback to improve writing and test performance.</li></ul>
                 </div>
             </div>
-            
-            <!-- Photo 4: Travel/Scotland -->
-            <div class="gallery-item fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_5.jpg" alt="愛丁堡 Edinburgh">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">愛丁堡</h4>
-                    <h4 class="lang-en">Edinburgh</h4>
-                    <p class="lang-zh">英國留學時光</p>
-                    <p class="lang-en">Study abroad memories</p>
-                </div>
-            </div>
-            
-            <!-- Photo 5: Spain/Travel -->
-            <div class="gallery-item fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_6.jpg" alt="西班牙 Spain">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">西班牙</h4>
-                    <h4 class="lang-en">Spain</h4>
-                    <p class="lang-zh">交換學生生活</p>
-                    <p class="lang-en">Exchange student life</p>
-                </div>
-            </div>
-            
-            <!-- Photo 6: Large feature -->
-            <div class="gallery-item large fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_7.jpg" alt="研討會 Conference">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">國際研討會</h4>
-                    <h4 class="lang-en">International Conference</h4>
-                    <p class="lang-zh">與全球學者交流</p>
-                    <p class="lang-en">Connecting with global scholars</p>
-                </div>
-            </div>
-            
-            <!-- Photo 7: Casual/Teaching -->
-            <div class="gallery-item fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_3.jpg" alt="教學 Teaching">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">發表現場</h4>
-                    <h4 class="lang-en">Conference Presentation</h4>
-                </div>
-            </div>
-            
-            <!-- Photo 8: Research/Lab -->
-            <div class="gallery-item wide fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_8.jpg" alt="研究 Research">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">研究日常</h4>
-                    <h4 class="lang-en">Research Life</h4>
-                    <p class="lang-zh">中央大學文學院</p>
-                    <p class="lang-en">NCU College of Humanities</p>
-                </div>
-            </div>
-            
-            <!-- Pic_4 - Additional photo -->
-            <div class="gallery-item fade-in" onclick="openLightbox(this)">
-                <img src="images/Pic_4.jpg" alt="生活片段 Moment">
-                <div class="gallery-overlay">
-                    <h4 class="lang-zh">生活片段</h4>
-                    <h4 class="lang-en">Life Moment</h4>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Lightbox Modal -->
-        <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-            <span class="lightbox-close">&times;</span>
-            <img id="lightbox-img" src="" alt="Full size">
-            <div class="lightbox-caption" id="lightbox-caption"></div>
-        </div>
-    </section>
+        </section>
 
+        <!-- Education -->
+        <section id="education">
+            <h2 class="sec"><span class="zh">學歷</span><span class="en">Education</span><small>Education</small></h2>
 
-    <!-- Documents Section -->
-    <section id="documents" class="documents">
-        <div class="section-header fade-in">
-            <h2 class="lang-zh">證照與文件</h2>
-            <h2 class="lang-en">Certificates & Documents</h2>
-            <p class="lang-zh">點擊線上檢視完整文件（僅供瀏覽）</p>
-            <p class="lang-en">Click to view full documents (view only)</p>
-        </div>
-        
-        <div class="doc-grid">
-            <!-- CV -->
-            <a href="#documents" class="doc-card fade-in" onclick="openDoc('cv', 2, event)">
-                <div class="doc-preview">
-                    <i class="fas fa-file-pdf"></i>
-                </div>
-                <div class="doc-info">
-                    <h3 class="lang-zh">完整履歷 CV</h3>
-                    <h3 class="lang-en">Curriculum Vitae</h3>
-                    <p class="lang-zh">詳細學經歷與專業技能</p>
-                    <p class="lang-en">Detailed academic and professional background</p>
-                    <span class="doc-tag">View only</span>
-                </div>
-            </a>
-
-            <!-- Certificates Combined -->
-            <a href="#documents" class="doc-card fade-in" onclick="openDoc('certificates', 7, event)">
-                <div class="doc-preview" style="background: linear-gradient(135deg, #c4553f 0%, #5a1f2b 100%);">
-                    <i class="fas fa-certificate"></i>
-                </div>
-                <div class="doc-info">
-                    <h3 class="lang-zh">證照、論文與獎項</h3>
-                    <h3 class="lang-en">Certificates & Awards</h3>
-                    <p class="lang-zh">愛丁堡學位證書、雅思、多益、斐陶斐等</p>
-                    <p class="lang-en">Edinburgh degree, IELTS, TOEIC, Phi Tau Phi</p>
-                    <span class="doc-tag">View only</span>
-                </div>
-            </a>
-
-        </div>
-    </section>
-
-    <!-- View-only document viewer -->
-    <div id="doc-viewer" class="doc-viewer" onclick="if(event.target===this)closeDoc()">
-        <span class="lightbox-close" onclick="closeDoc()">&times;</span>
-        <div id="doc-pages" class="doc-pages"></div>
-    </div>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="contact-content fade-in">
-            <h2 class="lang-zh">聯絡我</h2>
-            <h2 class="lang-en">Get In Touch</h2>
-            <p class="lang-zh">期望將學術專業與教學熱誠貢獻於貴單位</p>
-            <p class="lang-en">Ready to contribute academic expertise and teaching passion to your institution</p>
-            
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <a href="tel:+886966726858">0966-726-858</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <a href="mailto:c.wanglanguage@outlook.com">c.wanglanguage@outlook.com</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <a href="mailto:roy.chihchengwang@gmail.com">roy.chihchengwang@gmail.com</a>
+            <div class="entry fade-in">
+                <div class="date">2023/09 – 2024/08</div>
+                <div>
+                    <h4><span class="zh">應用語言學碩士</span> MSc Applied Linguistics</h4>
+                    <div class="org">The University of Edinburgh, UK</div>
+                    <ul class="zh">
+                        <li>畢業等級：優良（Merit）</li>
+                        <li>論文：台灣 2030 雙語政策的語言意識形態研究（論文成績 Distinction；獲高度評價畢業論文獎）</li>
+                        <li>專修：語料庫輔助論述分析、社會語言學、二語習得</li>
+                        <li>成果：論文成果於 Bilingual Matters Symposium 2025（愛丁堡，線上）發表</li>
+                    </ul>
+                    <ul class="en">
+                        <li>Degree classification: Merit</li>
+                        <li>Dissertation: Language Ideologies toward Taiwan's 2030 Bilingual Policy (graded Distinction; Highly Commended Dissertation Award)</li>
+                        <li>Focus: Corpus-assisted discourse analysis, sociolinguistics, SLA</li>
+                        <li>Presented at Bilingual Matters Symposium 2025 (Edinburgh, virtual)</li>
+                    </ul>
+                    <div class="tags"><span class="tag">Merit</span><span class="tag">Dissertation: Distinction</span><span class="tag">Dissertation Award</span></div>
                 </div>
             </div>
-            
-            <div class="hero-buttons" style="justify-content: center;">
-                <a href="mailto:c.wanglanguage@outlook.com" class="btn btn-primary" style="background: var(--secondary);">
-                    <i class="fas fa-paper-plane"></i> 
-                    <span class="lang-zh">發送郵件</span>
-                    <span class="lang-en">Send Email</span>
+
+            <div class="entry fade-in">
+                <div class="date">2022/09 – 2023/02</div>
+                <div>
+                    <h4><span class="zh">現代語言學位交換</span><span class="en">Modern Language Exchange Program</span></h4>
+                    <div class="org">La Universidad de Deusto, Spain</div>
+                    <ul class="zh"><li>現代語言學系交換；西班牙語言與文化研習</li><li>成果：西班牙文 A2，累積跨文化學習經驗</li></ul>
+                    <ul class="en"><li>Exchange in the Modern Languages department; Spanish language and cultural studies</li><li>Outcome: Spanish A2 and cross-cultural learning experience</li></ul>
+                    <div class="tags"><span class="tag">Spanish A2</span><span class="tag">Cultural Exchange</span></div>
+                </div>
+            </div>
+
+            <div class="entry fade-in">
+                <div class="date">2019/09 – 2023/06</div>
+                <div>
+                    <h4><span class="zh">英美語文學系學士</span><span class="en">Bachelor of Arts in English</span></h4>
+                    <div class="org"><span class="zh">國立中央大學</span><span class="en">National Central University, Taiwan</span></div>
+                    <ul class="zh">
+                        <li>GPA 4.25/4.3（全系第一畢業；書卷獎 ×6）</li>
+                        <li>雙專長：華語文教學學分學程（2025 年取得教育部對外華語教學能力證書）</li>
+                        <li>榮譽：斐陶斐榮譽學會會員（Phi Tau Phi）</li>
+                    </ul>
+                    <ul class="en">
+                        <li>GPA 4.25/4.3 (Top graduate of the department; Dean's List ×6)</li>
+                        <li>Minor: Teaching Chinese as a Second Language (MOE TCSL Certificate, 2025)</li>
+                        <li>Honors: Phi Tau Phi Scholastic Honor Society</li>
+                    </ul>
+                    <div class="tags"><span class="tag">GPA 4.25/4.3</span><span class="tag">Phi Tau Phi</span><span class="tag">TCSL Certified</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research -->
+        <section id="research">
+            <h2 class="sec"><span class="zh">研究與發表</span><span class="en">Research & Publications</span><small>Research</small></h2>
+
+            <h3 class="sub" style="margin-top:0"><span class="zh">期刊論文</span><span class="en">Journal Article</span></h3>
+            <div class="pub fade-in">
+                <div class="t"><span class="label">SSCI</span>Styles and stereotypes: English and translingual practices in the neoliberal era</div>
+                <div class="v">Applied Linguistics Review</div>
+                <div class="cite">Liang, M.-Y., <b>Wang, C.-C.</b>, &amp; Lee, S. (2026). Styles and stereotypes: English and translingual practices in the neoliberal era. <i>Applied Linguistics Review</i>. <a href="https://doi.org/10.1515/applirev-2024-0193" target="_blank" rel="noopener">https://doi.org/10.1515/applirev-2024-0193</a></div>
+            </div>
+
+            <h3 class="sub"><span class="zh">國際研討會發表</span><span class="en">Conference Presentations</span></h3>
+            <div class="pub talk fade-in">
+                <div class="t">Language Ideologies toward Taiwan's 2030 Bilingual Policy: Online Perception and Realities on the Ground</div>
+                <div class="v">Bilingual Matters Symposium 2025, University of Edinburgh (Virtual) · Mar 2025</div>
+                <div class="d">Examining public and teacher perceptions of Taiwan's bilingual policy using corpus-assisted discourse analysis and ethnographic interviews.</div>
+            </div>
+            <div class="pub talk fade-in">
+                <div class="t">Japanese and English L1 Learners' Acquisition of Chinese Connective Device <i>yinwei</i></div>
+                <div class="v">The 14th World Conference on Chinese Language Teaching, Taitung, Taiwan · Nov 2024</div>
+                <div class="d">Learner corpus-based study on Chinese connective acquisition (co-authored with Li, M.-Y.).</div>
+            </div>
+            <div class="pub talk fade-in">
+                <div class="t">Jing-Jing Style: Playful Stylization and Translingual Politics in Digital Discourse</div>
+                <div class="v">EUROCALL 2024 Conference, Trnava, Slovakia (Virtual) · Aug 2024</div>
+                <div class="d">Analysis of internet slang and translingual practices in digital communication (co-authored with Liang, M.-Y., &amp; Li, S.N.).</div>
+            </div>
+            <div class="pub talk fade-in">
+                <div class="t">The Indexicality of Deference: The Chinese Second Person Pronoun <i>Nin</i></div>
+                <div class="v">7th International Symposium on Chinese Language and Discourse (ISCLD), Singapore · 2024</div>
+            </div>
+
+            <h3 class="sub"><span class="zh">媒體評論</span><span class="en">Media & Commentary</span></h3>
+            <div class="pub media fade-in">
+                <div class="t"><span class="zh">訪談：2030 雙語政策的理想目標，九位第一線教師眼中的骨感現實</span><span class="en">Interview: The Reality of the 2030 Bilingual Policy from Teachers' Perspective</span></div>
+                <div class="v">The News Lens 關鍵評論網 · July 2024 · <a href="https://www.thenewslens.com/article/205087" target="_blank" rel="noopener"><span class="zh">閱讀文章</span><span class="en">View article</span> →</a></div>
+            </div>
+            <div class="pub media fade-in">
+                <div class="t"><span class="zh">【投書】怎樣講英文才對？談語言焦慮、語言歧視和語言自信</span><span class="en">Op-ed: Which English Is "Right"? On Language Anxiety, Linguistic Discrimination and Language Confidence</span></div>
+                <div class="v">獨立評論@天下 CommonWealth Opinion · Oct 2023 · <a href="https://opinion.cw.com.tw/blog/profile/52/article/14067" target="_blank" rel="noopener"><span class="zh">閱讀文章</span><span class="en">View article</span> →</a></div>
+            </div>
+        </section>
+
+        <!-- AI Tools -->
+        <section id="ai-tools">
+            <h2 class="sec"><span class="zh">AI 語言教學工具</span><span class="en">AI Tools & Live Demos</span><small>Selected Work</small></h2>
+            <p class="zh">結合語言教學、測驗生成與即時回饋的網頁工具，點擊卡片即可開啟線上 Demo。</p>
+            <p class="en">Language-learning products that connect pedagogy, assessment and AI feedback. Click a card to open the live demo.</p>
+            <div class="tools">
+                <a class="tool fade-in" href="https://cooltutor-ai-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/cooltutor-ai-demo.png" alt="CoolTutor AI" loading="lazy">
+                    <div class="tool-body"><h4>CoolTutor AI</h4>
+                        <p><span class="zh">面向英語學習者的 AI 家教工具，支援語法說明、學習引導與互動練習。</span><span class="en">An AI tutoring interface for English learners, built for grammar explanation, guided support and interactive practice.</span></p>
+                        <div><span class="tag">AI Tutor</span><span class="tag">Interactive Feedback</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
+                </a>
+                <a class="tool fade-in" href="https://qgenai-v3-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/qgen-ai-demo.png" alt="Qgen AI" loading="lazy">
+                    <div class="tool-body"><h4>Qgen AI</h4>
+                        <p><span class="zh">協助教師從閱讀文本快速生成題目、選項與教學活動，降低備課負擔。</span><span class="en">A question-generation tool that helps teachers turn reading texts into assessment items and classroom activities.</span></p>
+                        <div><span class="tag">Question Generation</span><span class="tag">Assessment</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
+                </a>
+                <a class="tool fade-in" href="https://esl-material-studio-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/esl-material-studio-demo.png" alt="ESL Material Studio" loading="lazy">
+                    <div class="tool-body"><h4>ESL Material Studio</h4>
+                        <p><span class="zh">AI 教材產生器，可由檔案或主題生成課堂講義、練習活動與教師可編輯素材。</span><span class="en">An AI-powered material generator that turns files or topics into handouts, exercises and editable classroom resources.</span></p>
+                        <div><span class="tag">Material Design</span><span class="tag">Lesson Planning</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
+                </a>
+                <a class="tool fade-in" href="https://essay-marking-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/essay-marking-demo.png" alt="Essay Marking" loading="lazy">
+                    <div class="tool-body"><h4>Essay Marking</h4>
+                        <p><span class="zh">支援手寫作文、PDF、Word 與直接輸入，提供 AI 作文診斷與中英雙語回饋。</span><span class="en">A writing-feedback platform supporting handwritten essays, PDF/Word uploads and direct input, with bilingual diagnostic feedback.</span></p>
+                        <div><span class="tag">Writing Feedback</span><span class="tag">Bilingual Comments</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
+                </a>
+                <a class="tool fade-in" href="https://tts-gemini-studio-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/tts-gemini-studio-demo.png" alt="TTS Gemini Studio" loading="lazy">
+                    <div class="tool-body"><h4>TTS Gemini Studio</h4>
+                        <p><span class="zh">使用 Gemini Flash TTS 生成英語語音，支援多種聲線、客製化語音與對話生成。</span><span class="en">A Gemini Flash TTS studio for English audio generation, with multiple voices, customized narration and dialogue output.</span></p>
+                        <div><span class="tag">Text-to-Speech</span><span class="tag">Listening Materials</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
+                </a>
+                <a class="tool fade-in" href="https://lexicollocate-j75ecywwya-de.a.run.app" target="_blank" rel="noopener">
+                    <img src="images/lexicollocate-demo.png" alt="LexiCollocate" loading="lazy">
+                    <div class="tool-body"><h4>LexiCollocate</h4>
+                        <p><span class="zh">學術詞彙與搭配詞查詢工具，協助學習者探索詞彙用法與寫作搭配。</span><span class="en">A lexicographic assistant for academic vocabulary, collocations and writing-oriented word use.</span></p>
+                        <div><span class="tag">Collocation</span><span class="tag">Corpus-informed</span></div>
+                        <span class="go"><span class="zh">開啟 Demo</span><span class="en">Launch demo</span> →</span></div>
                 </a>
             </div>
-            
-            <div class="social-links">
-                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" title="Academia.edu"><i class="fas fa-university"></i></a>
-                <a href="#" title="ResearchGate"><i class="fas fa-book"></i></a>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2 class="sec"><span class="zh">專業技能</span><span class="en">Skills & Competencies</span><small>Skills</small></h2>
+            <div class="skills">
+                <div class="box">
+                    <h4><i class="fas fa-language"></i><span class="zh">語言能力</span><span class="en">Languages</span></h4>
+                    <div class="skill"><span><span class="zh">中文</span><span class="en">Chinese</span></span><span><span class="zh">母語</span><span class="en">Native</span></span></div>
+                    <div class="skill"><span><span class="zh">英文</span><span class="en">English</span></span><span>C2</span></div>
+                    <div class="skill"><span><span class="zh">西班牙文</span><span class="en">Spanish</span></span><span>A2</span></div>
+                </div>
+                <div class="box">
+                    <h4><i class="fas fa-flask"></i><span class="zh">研究工具</span><span class="en">Research Tools</span></h4>
+                    <div class="skill"><span>R / Statistics</span><span>Advanced</span></div>
+                    <div class="skill"><span>LancsBox / AntConc / CQPWeb</span><span>Advanced</span></div>
+                    <div class="skill"><span>MLM / ANOVA</span><span>Proficient</span></div>
+                </div>
+                <div class="box">
+                    <h4><i class="fas fa-chalkboard-teacher"></i><span class="zh">教學專長</span><span class="en">Teaching</span></h4>
+                    <div class="skill"><span>EMI / PBL Integration</span><span>Expert</span></div>
+                    <div class="skill"><span>Academic Writing</span><span>Expert</span></div>
+                    <div class="skill"><span>Test Prep (TOEIC/IELTS)</span><span>Expert</span></div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>&copy; 2026 王智城 Roy Wang. All Rights Reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
-            <span class="lang-zh">最後更新：2026年11月</span>
-            <span class="lang-en">Last Updated: November 2026</span>
-        </p>
-    </footer>
+        <!-- Gallery -->
+        <section id="gallery">
+            <h2 class="sec"><span class="zh">生活足跡</span><span class="en">Life & Journey</span><small>Gallery</small></h2>
+            <p class="zh">研究之餘，探索世界的每一個角落。</p>
+            <p class="en">Exploring the world beyond research and teaching.</p>
+            <div class="gallery">
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_2.jpg" alt="" loading="lazy"><figcaption><span class="zh">學術發表</span><span class="en">Academic Presentation</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_5.jpg" alt="" loading="lazy"><figcaption><span class="zh">愛丁堡｜英國留學時光</span><span class="en">Edinburgh · Study abroad</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_6.jpg" alt="" loading="lazy"><figcaption><span class="zh">西班牙｜交換學生生活</span><span class="en">Spain · Exchange student life</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_7.jpg" alt="" loading="lazy"><figcaption><span class="zh">國際研討會</span><span class="en">International Conference</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_3.jpg" alt="" loading="lazy"><figcaption><span class="zh">發表現場</span><span class="en">Conference Presentation</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_8.jpg" alt="" loading="lazy"><figcaption><span class="zh">研究日常｜中央大學文學院</span><span class="en">Research Life · NCU</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_1.jpg" alt="" loading="lazy"><figcaption><span class="zh">日常</span><span class="en">Daily Life</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/My_photo.jpg" alt="" loading="lazy"><figcaption><span class="zh">專業形象</span><span class="en">Professional</span></figcaption></button>
+                <button class="g-item" onclick="openLightbox(this)"><img src="images/Pic_4.jpg" alt="" loading="lazy"><figcaption><span class="zh">生活片段</span><span class="en">Life Moment</span></figcaption></button>
+            </div>
+        </section>
 
-    <script>
-        // Language Toggle
-        function toggleLanguage() {
-            document.body.classList.toggle('english');
-            localStorage.setItem('language', document.body.classList.contains('english') ? 'en' : 'zh');
+        <!-- Documents -->
+        <section id="documents">
+            <h2 class="sec"><span class="zh">證照與文件</span><span class="en">Certificates & Documents</span><small>Documents</small></h2>
+            <p class="zh">點擊即可線上檢視完整文件（僅供瀏覽）。</p>
+            <p class="en">Click to view full documents online (view only).</p>
+            <div class="docs">
+                <button class="doc" onclick="openDoc('cv', 2)"><i class="fas fa-file-lines"></i><div><b><span class="zh">完整履歷 CV</span><span class="en">Curriculum Vitae</span></b><span class="zh">詳細學經歷與專業技能</span><span class="en">Detailed academic and professional background</span></div></button>
+                <button class="doc" onclick="openDoc('certificates', 7)"><i class="fas fa-certificate"></i><div><b><span class="zh">證照、論文與獎項</span><span class="en">Certificates & Awards</span></b><span class="zh">愛丁堡學位證書、雅思、多益、斐陶斐等</span><span class="en">Edinburgh degree, IELTS, TOEIC, Phi Tau Phi</span></div></button>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="contact-box">
+                <h3><span class="zh">聯絡我</span><span class="en">Get in Touch</span></h3>
+                <p class="zh">期望將學術專業與教學熱誠貢獻於貴單位，歡迎教學、研究與教育科技相關合作。</p>
+                <p class="en">Ready to contribute academic expertise and teaching passion to your institution; open to teaching, research and EdTech collaborations.</p>
+                <div class="row">
+                    <a href="tel:+886966726858"><i class="fas fa-phone"></i>0966-726-858</a>
+                    <a href="mailto:c.wanglanguage@outlook.com"><i class="fas fa-envelope"></i>c.wanglanguage@outlook.com</a>
+                    <a href="mailto:roy.chihchengwang@gmail.com"><i class="fas fa-envelope"></i>roy.chihchengwang@gmail.com</a>
+                </div>
+                <a class="btn" href="mailto:c.wanglanguage@outlook.com"><i class="fas fa-paper-plane"></i><span class="zh">發送郵件</span><span class="en">Send Email</span></a>
+            </div>
+            <footer>
+                <p>&copy; 2026 王智城 Roy Wang. All Rights Reserved.</p>
+                <p><span class="zh">最後更新：2026 年 12 月</span><span class="en">Last updated: December 2026</span></p>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="overlay" onclick="if(event.target===this)closeLightbox()">
+    <button class="overlay-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption"></div>
+</div>
+
+<!-- View-only document viewer -->
+<div id="doc-viewer" class="overlay" onclick="if(event.target===this)closeDoc()">
+    <button class="overlay-close" onclick="closeDoc()" aria-label="Close">&times;</button>
+    <div id="doc-pages" style="width:100%"></div>
+</div>
+
+<script>
+    // Language toggle (remembered)
+    function toggleLanguage() {
+        const en = document.body.classList.toggle('english');
+        document.documentElement.lang = en ? 'en' : 'zh-TW';
+        localStorage.setItem('language', en ? 'en' : 'zh');
+    }
+    if (localStorage.getItem('language') === 'en') { document.body.classList.add('english'); document.documentElement.lang = 'en'; }
+
+    // Fade-in on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    // Highlight current section in sidebar nav
+    const navLinks = [...document.querySelectorAll('.side-nav a')];
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+    // Gallery lightbox
+    function openLightbox(el) {
+        document.getElementById('lightbox-img').src = el.querySelector('img').src;
+        const cap = [...el.querySelectorAll('figcaption > span')].find(s => getComputedStyle(s).display !== 'none');
+        document.getElementById('lightbox-caption').textContent = cap ? cap.textContent : '';
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // View-only documents: pages are images (no text layer, no PDF file served).
+    // shortcut: deters casual save/copy only; screenshots can't be prevented on a static site.
+    function openDoc(name, pages) {
+        const box = document.getElementById('doc-pages');
+        box.innerHTML = '';
+        for (let i = 1; i <= pages; i++) {
+            const d = document.createElement('div');
+            d.className = 'doc-page';
+            d.innerHTML = '<img src="documents/' + name + '/' + i + '.jpg" alt="' + name + ' page ' + i + '" draggable="false">';
+            box.appendChild(d);
         }
-
-        // Check saved language preference
-        if (localStorage.getItem('language') === 'en') {
-            document.body.classList.add('english');
-        }
-
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        // Scroll Animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
-            } else {
-                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
-            }
-        });
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-
-        // Gallery Lightbox Functions
-        function openLightbox(element) {
-            const img = element.querySelector('img');
-            const caption = element.querySelector('.gallery-overlay h4').textContent;
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            const lightboxCaption = document.getElementById('lightbox-caption');
-            
-            lightboxImg.src = img.src;
-            lightboxCaption.textContent = caption;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
-        }
-
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
-
-        // Close lightbox with Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closeDoc();
-            }
-        });
-
-        // View-only documents: pages are images (no text layer, no PDF file served).
-        // shortcut: deters casual save/copy only; screenshots can't be prevented on a static site.
-        function openDoc(name, pages, e) {
-            e.preventDefault();
-            const box = document.getElementById('doc-pages');
-            box.innerHTML = '';
-            for (let i = 1; i <= pages; i++) {
-                const d = document.createElement('div');
-                d.className = 'doc-page';
-                d.innerHTML = '<img src="documents/' + name + '/' + i + '.jpg" alt="' + name + ' page ' + i + '" draggable="false">';
-                box.appendChild(d);
-            }
-            const v = document.getElementById('doc-viewer');
-            v.classList.add('active');
-            v.scrollTop = 0;
-            document.body.style.overflow = 'hidden';
-        }
-        function closeDoc() {
-            document.getElementById('doc-viewer').classList.remove('active');
-            document.getElementById('doc-pages').innerHTML = '';
-            document.body.style.overflow = 'auto';
-        }
-        const docOpen = () => document.getElementById('doc-viewer').classList.contains('active');
-        ['contextmenu', 'dragstart', 'copy', 'cut'].forEach(t =>
-            document.addEventListener(t, e => { if (docOpen()) e.preventDefault(); }));
-        document.addEventListener('keydown', e => {
-            if (docOpen() && (e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'a', 'u'].includes(e.key.toLowerCase())) e.preventDefault();
-        });
-
-    </script>
+        const v = document.getElementById('doc-viewer');
+        v.classList.add('active');
+        v.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+    }
+    function closeDoc() {
+        document.getElementById('doc-viewer').classList.remove('active');
+        document.getElementById('doc-pages').innerHTML = '';
+        document.body.style.overflow = '';
+    }
+    const docOpen = () => document.getElementById('doc-viewer').classList.contains('active');
+    ['contextmenu', 'dragstart', 'copy', 'cut'].forEach(t =>
+        document.addEventListener(t, e => { if (docOpen()) e.preventDefault(); }));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLightbox(); closeDoc(); }
+        if (docOpen() && (e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'a', 'u'].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+</script>
 </body>
 </html>
