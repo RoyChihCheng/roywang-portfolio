@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>樣板 3｜教育科技作品集 EdTech Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b1020; --panel:#121933; --line:#232c4d; --text:#e7eaf3; --muted:#9aa3bd; --a1:#7c9cff; --a2:#c9a961; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Plus Jakarta Sans','Noto Sans TC',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+  a { color:inherit; text-decoration:none; }
+  .container { max-width:1180px; margin:0 auto; padding:0 1.5rem; }
+  header { display:flex; justify-content:space-between; align-items:center; height:72px; }
+  header nav a { margin-left:1.5rem; color:var(--muted); font-size:.92rem; } header nav a:hover { color:var(--text); }
+  .btn { display:inline-block; padding:.75rem 1.4rem; border-radius:10px; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:var(--a1); color:#0b1020; } .btn.ghost { border:1px solid var(--line); }
+  .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:3rem; align-items:center; padding:5rem 0 4rem; }
+  .pill { display:inline-block; padding:.35rem .9rem; border:1px solid var(--line); border-radius:99px; font-size:.82rem; color:var(--a2); }
+  .hero h1 { font-size:clamp(2.2rem,4.5vw,3.6rem); line-height:1.15; font-weight:800; margin:1.2rem 0; letter-spacing:-.02em; }
+  .hero h1 em { font-style:normal; background:linear-gradient(90deg,var(--a1),var(--a2)); -webkit-background-clip:text; color:transparent; }
+  .hero p { color:var(--muted); font-size:1.05rem; margin-bottom:2rem; }
+  .hero .btn { margin-right:.75rem; }
+  .card-me { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:1.5rem; text-align:center; }
+  .card-me img { width:180px; height:180px; border-radius:16px; object-fit:cover; }
+  .card-me h3 { margin-top:1rem; font-size:1.3rem; } .card-me p { color:var(--muted); font-size:.88rem; }
+  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; margin-bottom:5rem; }
+  .stats div { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem; min-width:0; }
+  .stats b { display:block; font-size:1.6rem; font-weight:800; color:var(--a1); } .stats span { font-size:.8rem; color:var(--muted); }
+  section { padding:4.5rem 0; }
+  .head { margin-bottom:2.5rem; } .head small { color:var(--a2); font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; }
+  .head h2 { font-size:2rem; font-weight:800; letter-spacing:-.01em; } .head p { color:var(--muted); }
+  .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .tool { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:.25s; display:flex; flex-direction:column; }
+  .tool:hover { transform:translateY(-4px); border-color:var(--a1); }
+  .tool img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; }
+  .tool div { padding:1.25rem; flex:1; display:flex; flex-direction:column; } .tool h3 { font-size:1.1rem; } .tool p { color:var(--muted); font-size:.9rem; flex:1; margin:.4rem 0 1rem; }
+  .tag { display:inline-block; font-size:.75rem; padding:.2rem .6rem; border-radius:6px; background:#1b2446; color:var(--a1); margin:0 .3rem .3rem 0; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  .split > * { min-width:0; } .pub { overflow-wrap:anywhere; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:1.75rem; }
+  .job { padding:1rem 0; border-bottom:1px solid var(--line); } .job:last-child { border:0; padding-bottom:0; } .job:first-child { padding-top:0; }
+  .job .date { color:var(--a2); font-size:.8rem; font-weight:600; } .job h3 { font-size:1rem; } .job .org { color:var(--muted); font-size:.85rem; }
+  .job ul { margin:.4rem 0 0 1.1rem; font-size:.88rem; color:#c8cde0; }
+  .str { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; }
+  .str div { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem; font-size:.85rem; color:var(--muted); }
+  .str h3 { color:var(--text); font-size:.98rem; margin-bottom:.4rem; }
+  .pub { padding:.9rem 0; border-bottom:1px solid var(--line); font-size:.92rem; } .pub small { display:block; color:var(--muted); }
+  footer { text-align:center; padding:5rem 0; border-top:1px solid var(--line); } footer h2 { font-size:2rem; margin-bottom:1.5rem; }
+  @media (max-width:900px) { header nav { display:none; } .hero, .split { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(3,1fr); gap:.6rem; } .stats div { padding:.9rem .7rem; } .tools { grid-template-columns:1fr; } .str { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+const S = SITE;
+const job = e => h`<div class="job"><div class="date">${e.date}</div><h3>${e.role}</h3><div class="org">${e.org}</div><ul>${e.points.map(p => `<li>${p}</li>`)}</ul></div>`;
+document.getElementById('app').innerHTML = h`
+<div class="container">
+  <header><b>Roy Wang<span style="color:var(--a1)">.</span></b><nav><a href="#tools">AI 工具</a><a href="#exp">經歷</a><a href="#research">研究</a><a href="#contact">聯絡</a></nav></header>
+  <div class="hero">
+    <div><span class="pill">● 語言教育 × AI 產品</span>
+      <h1>我設計並打造<br><em>每月服務 10,000+ 人</em><br>的語言學習工具</h1>
+      <p>${S.intro}</p>
+      <a class="btn primary" href="#tools">看作品 Demo</a><a class="btn ghost" href="#contact">聯絡我</a></div>
+    <div class="card-me"><img src="${S.photo}" alt="${S.name}"><h3>${S.name} ${S.nameEn}</h3><p>${S.title}</p></div>
+  </div>
+  <div class="stats">${S.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`)}</div>
+  <section id="tools"><div class="head"><small>Featured Work</small><h2>AI 語言學習工具</h2><p>結合語言教學、測驗生成與即時回饋的網頁工具，點擊即可試用。</p></div>
+    <div class="tools">${S.tools.map(t => `<a class="tool" href="${t.url}" target="_blank"><img src="${t.img}" alt="${t.name}"><div><h3>${t.name}</h3><p>${t.desc}</p><span>${t.tags.map(g => `<span class="tag">${g}</span>`).join('')}</span></div></a>`)}</div></section>
+  <section><div class="head"><small>Why Me</small><h2>核心優勢</h2></div><div class="str">${S.strengths.map(s => `<div><h3>${s[0]}</h3>${s[1]}</div>`)}</div></section>
+  <section id="exp"><div class="head"><small>Background</small><h2>經歷與學歷</h2></div>
+    <div class="split"><div class="panel">${S.experience.map(job)}</div><div><div class="panel" style="margin-bottom:1.25rem">${S.education.map(job)}</div>
+      <div class="panel" id="research"><h3 style="margin-bottom:.5rem">研究發表</h3>
+        <div class="pub">${S.paper.cite} <i>${S.paper.journal}</i><small>SSCI · <a href="${S.paper.url}" style="color:var(--a1)">DOI</a></small></div>
+        ${S.talks.map(t => `<div class="pub">${t[0]}<small>${t[1]} · ${t[2]}</small></div>`)}</div></div></div></section>
+</div>
+<footer id="contact"><h2>一起打造更好的語言學習體驗</h2><a class="btn primary" href="mailto:${S.email}">${S.email}</a> <a class="btn ghost" href="tel:${S.phone}">${S.phone}</a></footer>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>樣板 1｜學術履歷 Academic</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2328; --muted:#5b6470; --line:#e3e6ea; --accent:#8c2f39; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Source Serif 4','Noto Serif TC',serif; color:var(--ink); background:#fff; line-height:1.8; }
+  a { color:var(--accent); }
+  .wrap { display:grid; grid-template-columns:300px 1fr; max-width:1180px; margin:0 auto; }
+  aside { position:sticky; top:0; height:100vh; padding:3.5rem 2rem; border-right:1px solid var(--line); font-family:'Noto Sans TC',sans-serif; }
+  aside img { width:140px; height:140px; border-radius:50%; object-fit:cover; display:block; margin-bottom:1.25rem; }
+  aside h1 { font-family:'Noto Serif TC',serif; font-size:1.7rem; line-height:1.3; }
+  aside h1 small { display:block; font-size:1rem; color:var(--muted); font-weight:400; }
+  aside .role { font-size:.9rem; color:var(--muted); margin:.75rem 0 1.5rem; }
+  aside nav a { display:block; color:var(--ink); text-decoration:none; font-size:.92rem; padding:.3rem 0; }
+  aside nav a:hover { color:var(--accent); }
+  aside .contact { margin-top:1.5rem; font-size:.85rem; color:var(--muted); line-height:1.9; }
+  main { padding:3.5rem 3.5rem 5rem; max-width:780px; }
+  section { padding-bottom:2.5rem; margin-bottom:2.5rem; border-bottom:1px solid var(--line); }
+  h2 { font-family:'Noto Serif TC',serif; font-size:1.35rem; color:var(--accent); margin-bottom:1.25rem; letter-spacing:.05em; }
+  p { margin-bottom:.9rem; }
+  .entry { display:grid; grid-template-columns:150px 1fr; gap:1.25rem; margin-bottom:1.5rem; }
+  .entry .date { font-family:'Noto Sans TC',sans-serif; font-size:.85rem; color:var(--muted); padding-top:.2rem; }
+  .entry h3 { font-size:1.05rem; font-weight:600; }
+  .entry .org { font-style:italic; color:var(--muted); font-size:.95rem; }
+  .entry ul { margin:.4rem 0 0 1.1rem; font-size:.95rem; }
+  .pub { margin-bottom:1rem; padding-left:1.5rem; text-indent:-1.5rem; font-size:.97rem; }
+  .stats { display:flex; flex-wrap:wrap; gap:.5rem 1.75rem; font-family:'Noto Sans TC',sans-serif; font-size:.9rem; color:var(--muted); margin-top:1rem; }
+  .stats b { color:var(--ink); font-size:1.05rem; margin-right:.3rem; }
+  .tools li { margin-bottom:.6rem; } .tools { margin-left:1.1rem; }
+  @media (max-width:860px) { .wrap { grid-template-columns:1fr; } aside { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } main { padding:2rem 1.25rem; } .entry { grid-template-columns:1fr; gap:.2rem; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+const S = SITE;
+const entry = e => h`<div class="entry"><div class="date">${e.date}</div><div><h3>${e.role}</h3><div class="org">${e.org}</div><ul>${e.points.map(p => `<li>${p}</li>`)}</ul></div></div>`;
+document.getElementById('app').innerHTML = h`
+<div class="wrap">
+  <aside>
+    <img src="${S.photo}" alt="${S.name}">
+    <h1>${S.name}<small>${S.nameEn}</small></h1>
+    <div class="role">${S.title}</div>
+    <nav><a href="#about">簡介</a><a href="#pub">研究發表</a><a href="#exp">工作經歷</a><a href="#edu">學歷</a><a href="#tools">教學科技</a><a href="#awards">獎項</a></nav>
+    <div class="contact">${S.email}<br>${S.phone}</div>
+  </aside>
+  <main>
+    <section id="about"><h2>簡介</h2><p>${S.intro}</p>${S.philosophy.map(p => `<p>${p}</p>`)}
+      <div class="stats">${S.stats.map(([n, l]) => `<span><b>${n}</b>${l}</span>`)}</div></section>
+    <section id="pub"><h2>研究發表</h2>
+      <p class="pub">${S.paper.cite} <i>${S.paper.journal}</i>. <a href="${S.paper.url}">${S.paper.url}</a> <b>（SSCI）</b></p>
+      ${S.talks.map(t => `<p class="pub">${t[0]}. <i>${t[1]}</i>, ${t[2]}.</p>`)}
+      ${S.media.map(m => `<p class="pub"><a href="${m[3]}">${m[0]}</a>. <i>${m[1]}</i>, ${m[2]}.</p>`)}</section>
+    <section id="exp"><h2>工作經歷</h2>${S.experience.map(entry)}</section>
+    <section id="edu"><h2>學歷</h2>${S.education.map(entry)}</section>
+    <section id="tools"><h2>教學科技</h2><ul class="tools">${S.tools.map(t => `<li><a href="${t.url}"><b>${t.name}</b></a>：${t.desc}</li>`)}</ul></section>
+    <section id="awards" style="border:0"><h2>獎項與專長</h2><ul class="tools">${S.awards.map(a => `<li>${a[0]}（${a[1]}）</li>`)}<li>研究專長：${S.expertise.join('、')}</li></ul></section>
+  </main>
+</div>`;
+</script>
+</body>
+</html>
